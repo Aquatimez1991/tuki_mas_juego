@@ -57,6 +57,18 @@ void main() {
     expect(speech.configured.single.$2, .5);
     expect(voice.available.value, isTrue);
   });
+  test('si Android reinicia la voz, no se pierde ninguna palabra', () async {
+    await voice.configure(const VoiceSettings(rate: .3), .5);
+    speech.disconnected = true;
+    await voice.say(const [Picto('Cosechar'), Picto('Maíz')]);
+    await settle();
+    expect(speech.spoken, ['Cosechar', 'Maíz']);
+    // Vuelve con los ajustes del niño y sin avisar de que falta la voz.
+    expect(speech.configured, hasLength(2));
+    expect(speech.configured.last.$1.rate, .3);
+    expect(speech.configured.last.$2, .5);
+    expect(voice.available.value, isTrue);
+  });
   test('un fallo pasajero de la voz no deja el aviso para siempre', () async {
     speech.brokenSpeech = true;
     await voice.say(const [Picto('Pez')]);

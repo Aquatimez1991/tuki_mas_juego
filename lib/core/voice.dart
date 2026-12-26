@@ -19,19 +19,23 @@ class DeviceVoice implements VoiceBackend {
   final _tts = FlutterTts();
   final _player = AudioPlayer();
 
+  /// Idioma con el que habla. Nulo mientras no haya encontrado ninguno.
+  String? _locale;
+  Future<void>? _reconnecting;
+
   @override
   Future<void> configure(VoiceSettings settings, double volume) async {
     AudioPlayer.preparationTimeout = const Duration(seconds: 5);
     await _player.setVolume(volume);
     await _tts.awaitSpeakCompletion(true);
-    var available = false;
-    for (final locale in [?settings.locale, 'es-ES', 'es']) {
-      if (await _tts.setLanguage(locale) == 1) {
-        available = true;
-        break;
-      }
+    var locale = await _spanish(settings);
+    // Si antes hablaba, la voz no falta: Android la reinició.
+    if (locale == null && _locale != null) {
+      await (_reconnecting ??= _reconnect());
+      locale = await _spanish(settings);
     }
-    if (!available) throw StateError('Sin voz en español');
+    if (locale == null) throw StateError('Sin voz en español');
+    _locale = locale;
     if (settings.name != null && settings.locale != null) {
       // Si esa voz no está aquí, sigue la voz en español predeterminada.
       await _tts.setVoice({'name': settings.name!, 'locale': settings.locale!});
@@ -41,9 +45,34 @@ class DeviceVoice implements VoiceBackend {
     await _tts.setVolume(volume);
   }
 
+  Future<String?> _spanish(VoiceSettings settings) async {
+    for (final locale in [?settings.locale, 'es-ES', 'es']) {
+      if (await _tts.setLanguage(locale) == 1) return locale;
+    }
+    return null;
+  }
+
+  /// Cuando Android actualiza su voz con el juego abierto, la conexión se
+  /// pierde sin avisar y ya no vuelve sola: hay que hacer otra.
+  Future<void> _reconnect() async {
+    try {
+      await _tts.setEngine(await _tts.getDefaultEngine as String);
+      // Lo que quedó sin decir ya no viene al caso.
+      await _tts.stop();
+    } catch (_) {
+      // Todavía se está actualizando: se intentará con la siguiente palabra.
+    } finally {
+      _reconnecting = null;
+    }
+  }
+
   @override
   Future<void> speak(String text) async {
-    if (await _tts.speak(text) != 1) throw StateError('Voz no disponible');
+    // Sin conexión, hablar no falla: se queda esperando para siempre.
+    if (await _tts.isLanguageAvailable(_locale ?? 'es') != true ||
+        await _tts.speak(text) != 1) {
+      throw StateError('Voz no disponible');
+    }
   }
 
   @override
@@ -116,12 +145,20 @@ class Voice {
       if (!_ready) await _configure();
       if (turn != _turn) return;
       if (!_ready) continue;
-      try {
-        await _backend.speak(word.text);
-        available.value = true;
-      } catch (_) {
-        available.value = false;
-      }
+      if (await _speak(word.text) || turn != _turn) continue;
+      // Pudo ser un corte pasajero: se prepara otra vez y se dice.
+      await _configure();
+      if (turn != _turn) return;
+      if (_ready) available.value = await _speak(word.text);
+    }
+  }
+
+  Future<bool> _speak(String text) async {
+    try {
+      await _backend.speak(text);
+      return available.value = true;
+    } catch (_) {
+      return false;
     }
   }
 

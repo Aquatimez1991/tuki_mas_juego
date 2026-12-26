@@ -11,11 +11,15 @@ class FakeVoice implements VoiceBackend {
   final List<(VoiceSettings, double)> configured = [];
   bool noSpanish = false, brokenSpeech = false;
   bool brokenFiles = false, manual = false;
+
+  /// Android reinició la voz: no habla hasta que se vuelve a preparar.
+  bool disconnected = false;
   int stops = 0;
   @override
   Future<void> configure(VoiceSettings settings, double volume) async {
     if (noSpanish) throw StateError('Sin voz');
     configured.add((settings, volume));
+    disconnected = false;
   }
 
   Future<void> _sound(String entry) {
@@ -26,8 +30,9 @@ class FakeVoice implements VoiceBackend {
   }
 
   @override
-  Future<void> speak(String text) =>
-      brokenSpeech ? Future.error(StateError('Sin voz')) : _sound(text);
+  Future<void> speak(String text) => brokenSpeech || disconnected
+      ? Future.error(StateError('Sin voz'))
+      : _sound(text);
   @override
   Future<void> playFile(String path) => brokenFiles
       ? Future.error(StateError('Dañado'))
