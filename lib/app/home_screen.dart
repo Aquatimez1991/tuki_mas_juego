@@ -45,21 +45,20 @@ class HomeScreen extends StatelessWidget {
         listenable: app,
         builder: (context, _) => LayoutBuilder(
           builder: (context, box) {
-            final landscape = box.maxWidth > box.maxHeight;
-            return Padding(
-              padding: const EdgeInsets.all(16),
-              child: Flex(
-                direction: landscape ? Axis.horizontal : Axis.vertical,
-                spacing: 16,
+            final tile = tileSize(box.biggest, games.length);
+            return Center(
+              child: Wrap(
+                alignment: WrapAlignment.center,
+                spacing: _gap,
+                runSpacing: _gap,
                 children: [
                   for (final info in games)
-                    Expanded(
-                      child: SizedBox.expand(
-                        child: _Tile(
-                          info: info,
-                          label: app.label(info.name),
-                          onTap: () => _play(context, info),
-                        ),
+                    SizedBox.fromSize(
+                      size: tile,
+                      child: _Tile(
+                        info: info,
+                        label: app.label(info.name),
+                        onTap: () => _play(context, info),
                       ),
                     ),
                 ],
@@ -70,6 +69,25 @@ class HomeScreen extends StatelessWidget {
       ),
     ),
   );
+}
+
+const _gap = 16.0;
+
+/// Tamaño de cada ficha con las columnas que las dejan más grandes: todas
+/// iguales, se vean en una fila o en varias, y siempre sin desplazarse.
+Size tileSize(Size screen, int count) {
+  var best = Size.zero;
+  for (var columns = 1; columns <= count; columns++) {
+    final rows = (count / columns).ceil();
+    final size = Size(
+      ((screen.width - _gap * (columns + 1)) / columns).floorToDouble(),
+      ((screen.height - _gap * (rows + 1)) / rows).floorToDouble(),
+    );
+    if (min(size.width * .9, size.height) > min(best.width * .9, best.height)) {
+      best = size;
+    }
+  }
+  return best;
 }
 
 class _Tile extends StatefulWidget {

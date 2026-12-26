@@ -1,3 +1,4 @@
+import 'a_dormir/bedtime.dart';
 import 'activity.dart';
 import 'el_autobus/bus.dart';
 import 'el_huerto/garden_activity.dart';
@@ -9,4 +10,5 @@ final games = [
   ActivityInfo('La mesa', TableActivity.new, TableActivity.pose),
   ActivityInfo('El huerto', GardenActivity.new, GardenActivity.pose),
   ActivityInfo('El autobús', BusActivity.new, BusActivity.pose),
+  ActivityInfo('A dormir', BedtimeActivity.new, BedtimeActivity.pose),
 ];

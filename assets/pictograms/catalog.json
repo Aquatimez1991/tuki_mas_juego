@@ -688,5 +688,102 @@
     "source": "https://arasaac.org/pictograms/es/2262",
     "license": "CC BY-NC-SA",
     "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Ducharse": {
+    "id": 27529,
+    "asset": "assets/pictograms/27529.png",
+    "keywords": [
+      "obligatorio ducharse",
+      "ducha obligatoria"
+    ],
+    "source": "https://arasaac.org/pictograms/es/27529",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Toalla": {
+    "id": 2593,
+    "asset": "assets/pictograms/2593.png",
+    "keywords": [
+      "toalla"
+    ],
+    "source": "https://arasaac.org/pictograms/es/2593",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Dientes": {
+    "id": 6971,
+    "asset": "assets/pictograms/6971.png",
+    "keywords": [
+      "cepillar los dientes",
+      "lavar los dientes"
+    ],
+    "source": "https://arasaac.org/pictograms/es/6971",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Dormir": {
+    "id": 6479,
+    "asset": "assets/pictograms/6479.png",
+    "keywords": [
+      "dormir"
+    ],
+    "source": "https://arasaac.org/pictograms/es/6479",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Despertarse": {
+    "id": 8989,
+    "asset": "assets/pictograms/8989.png",
+    "keywords": [
+      "despertar",
+      "despertarse",
+      "desperezar"
+    ],
+    "source": "https://arasaac.org/pictograms/es/8989",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Ducha": {
+    "id": 2370,
+    "asset": "assets/pictograms/2370.png",
+    "keywords": [
+      "ducha"
+    ],
+    "source": "https://arasaac.org/pictograms/es/2370",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Bañera": {
+    "id": 2272,
+    "asset": "assets/pictograms/2272.png",
+    "keywords": [
+      "bañera"
+    ],
+    "source": "https://arasaac.org/pictograms/es/2272",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Cepillo de dientes": {
+    "id": 2694,
+    "asset": "assets/pictograms/2694.png",
+    "keywords": [
+      "cepillo",
+      "cepillo de dientes",
+      "cepillo dental"
+    ],
+    "source": "https://arasaac.org/pictograms/es/2694",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Lámpara": {
+    "id": 4936,
+    "asset": "assets/pictograms/4936.png",
+    "keywords": [
+      "lámpara",
+      "lámpara de mesilla"
+    ],
+    "source": "https://arasaac.org/pictograms/es/4936",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
   }
 }

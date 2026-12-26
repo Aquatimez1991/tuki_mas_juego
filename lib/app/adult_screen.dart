@@ -339,7 +339,13 @@ class _AdultScreenState extends State<AdultScreen> {
                     '• «Ven» sube a quien espera, «Ir» lo lleva adonde dice su globo y «Adiós» lo baja. «Ayuda» señala cuál sigue.\n'
                     '• Arriba están las cuatro paradas. Tocar una es ir allí, aunque nadie la haya pedido.\n'
                     '• Quien no baja sigue dentro tan tranquilo: se puede volver otro rato a su parada.\n'
-                    '• Casa, Escuela, Parque y Tienda salen con las fotos de su tablero, si las tiene. Sirve para contar adónde van a ir hoy.',
+                    '• Casa, Escuela, Parque y Tienda salen con las fotos de su tablero, si las tiene. Sirve para contar adónde van a ir hoy.\n\n'
+                    'A dormir\n'
+                    '• «Ducharse», «Toalla», «Dientes» y «Dormir» preparan a cada animal. «Ayuda» señala cuál sigue.\n'
+                    '• Ningún paso es obligatorio. Si el agua o el cepillo le cuestan, puede ir directo a «Dormir»: se duermen igual.\n'
+                    '• También vale tocar la bañera, la toalla, el cepillo o la puerta.\n'
+                    '• Con los tres en la cama se hace de noche poco a poco y todo queda en calma. Es buen momento para «Terminé».\n'
+                    '• Las palabras salen con las fotos de su tablero, si las tiene. Con su toalla y su cepillo se parece más a su noche.',
                   ),
                   title('Símbolos'),
                   const Text(

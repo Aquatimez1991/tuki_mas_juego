@@ -7,8 +7,8 @@ las otras.
 
 Tuki Juegos tiene juegos cortos para practicar palabras. Aquí van los que
 cuentan algo más largo: pintar un pez y cuidarlo, cocinar y dar de comer,
-sembrar y cosechar, llevar a cada uno a su sitio. Son pocos, para que la portada
-no se llene.
+sembrar y cosechar, llevar a cada uno a su sitio, bañarse y acostarse. Son
+pocos, para que la portada no se llene.
 
 ## «Mi pecera»
 
@@ -106,6 +106,31 @@ El niño conduce: sube a quien espera, lo lleva adonde quiere ir y lo despide.
   autobús lleno, y a quien se quedó esperando se le encuentra a la vuelta.
 - Son los diez animales de «La mesa», sin repetir. No guarda nada.
 
+## «A dormir»
+
+La rutina de la noche: cada animal llega lleno de barro y acaba en su cama.
+
+| Palabra | Qué pasa |
+| --- | --- |
+| Ducharse | Se mete en la bañera, cae el agua y se va el barro |
+| Toalla | Lo frota hasta que no gotea |
+| Dientes | El cepillo hace espuma y la boca brilla |
+| Dormir | Va a su cama, se tapa y cierra los ojos; otro espera en la puerta |
+| Despertarse | Solo cuando duermen los tres: amanece y empieza otro día |
+| Parar | Todo quieto; la misma palabra o tocarlo sigue |
+
+- «Ayuda» señala el orden de costumbre, pero ningún paso es obligatorio ni va
+  antes que otro. Quien se acuesta con barro duerme igual de bien.
+- Con las tres camas llenas oscurece poco a poco, sin que dejen de verse. Es un
+  final tranquilo, para poder pulsar «Terminé».
+- Repetir la palabra no se salta lo que pasa ni acuesta al siguiente. Otra
+  palabra sí lo da por hecho.
+- También se juega tocando: la bañera, la toalla, el cepillo y la puerta del
+  dormitorio son sus palabras, y por la del baño se vuelve con quien espera.
+- Son los ocho mamíferos de «La mesa»: el pájaro y la tortuga no tienen dientes.
+  Dónde tienen el ojo y la boca está en `Face` (`a_dormir/sleeper.dart`).
+- No guarda nada.
+
 ## Reglas para todos los juegos
 
 - Sin tiempo límite, puntos, errores ni castigos.
@@ -135,11 +160,11 @@ usa, qué cambia con cada una, cómo se detiene y cómo se dibuja. Se registra e
 `lib/games/games.dart` y las pruebas generales se le aplican solas. La
 pantalla, la voz y los apoyos son comunes.
 
-Si la escena se hace con pictogramas que se mueven por pasos, como «La mesa»,
-«El huerto» y «El autobús», `ScriptedActivity` (`lib/games/script.dart`) ya resuelve cómo se
+Si la escena se hace con pictogramas que se mueven por pasos, como todas menos
+«Mi pecera», `ScriptedActivity` (`lib/games/script.dart`) ya resuelve cómo se
 encadenan los pasos, se detienen y siguen, y `lib/games/parts.dart` tiene las
 piezas: globos, cesta y decorados. Los animales están en
-`lib/games/animals.dart`.
+`lib/games/animals.dart`. La portada reparte sola las fichas en filas.
 
 ## Código que viene de Tuki Juegos
 
@@ -161,4 +186,4 @@ flutter build apk --release
 Pictogramas de Sergio Palao, propiedad del Gobierno de Aragón, difundidos por
 [ARASAAC](https://arasaac.org) con licencia Creative Commons BY-NC-SA: no se
 permite el uso comercial. Detalle en `assets/pictograms/CREDITOS.md`. Los peces,
-los adornos, el autobús, los fondos y el icono son propios.
+los adornos, el autobús, las camas, los fondos y el icono son propios.

@@ -57,6 +57,17 @@ abstract final class Words {
   static const park = Word('Parque', 2859, _noun);
   static const shop = Word('Tienda', 35695, _noun);
   static const bus = Word('Autobús', 2262, _noun, ['Bus', 'Colectivo']);
+  static const shower = Word('Ducharse', 27529, _verb, ['Ducha', 'Bañarse']);
+  static const towel = Word('Toalla', 2593, _noun);
+  static const teeth = Word('Dientes', 6971, _verb, [
+    'Cepillarse los dientes',
+    'Lavarse los dientes',
+  ]);
+  static const sleep = Word('Dormir', 6479, _verb);
+  static const wake = Word('Despertarse', 8989, _verb, [
+    'Despertar',
+    'Levantarse',
+  ]);
   static const happy = Word('Contento', 35547, _description, ['Feliz']);
 
   /// «Mis palabras» mientras no se traiga el tablero del niño.

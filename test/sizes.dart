@@ -1,17 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tuki_mas_juegos/app/picto_button.dart';
+import 'package:tuki_mas_juegos/games/games.dart';
 import 'screens.dart';
 
-void main() {
-  for (final (name, size, text) in [
-    ('tablet', tablet, 1.0),
-    ('teléfono', phone, 1.0),
-    ('teléfono horizontal', const Size(780, 360), 1.0),
-    ('tablet vertical', const Size(533, 853), 1.0),
-    ('tablet con texto ampliado', tablet, 1.6),
-    ('teléfono con texto ampliado', phone, 1.6),
-  ]) {
+/// Todos los juegos caben en cada pantalla: nombre, tamaño y aumento del texto.
+/// Va repartido en varios archivos para que se pruebe a la vez.
+void testSizes(List<(String, Size, double)> screens) {
+  for (final (name, size, text) in screens) {
     testWidgets('cabe en $name y cumple tamaños y etiquetas', (tester) async {
       final semantics = tester.ensureSemantics();
       await openApp(tester, size: size, text: text);
@@ -22,9 +18,14 @@ void main() {
       }
 
       await check();
+      // En la portada, todas las fichas son iguales y se ven sin desplazarse.
+      final tiles = [for (final info in games) tester.getRect(tile(info.name))];
+      expect({for (final tile in tiles) tile.size}, hasLength(1));
+      expect(tiles.first.shortestSide, greaterThan(110));
+      expect(tiles.every((r) => r.intersect(Offset.zero & size) == r), isTrue);
       // La hoja, la pecera y los adornos; la mesa, la cocina y la tabla; el
       // huerto vacío, recién sembrado y crecido; el autobús vacío, lleno y a
-      // medias.
+      // medias; el baño, después de lavarse, el dormitorio y la noche.
       for (final (game, steps) in const [
         ('Mi pecera', <String>[]),
         ('Mi pecera', ['Ir']),
@@ -38,6 +39,10 @@ void main() {
         ('El autobús', <String>[]),
         ('El autobús', ['Ven', 'Ven', 'Ven', 'Ir']),
         ('El autobús', ['Ven', 'Ir', 'Adiós', 'Ven']),
+        ('A dormir', <String>[]),
+        ('A dormir', ['Ducharse', 'Toalla', 'Dientes']),
+        ('A dormir', ['Dormir']),
+        ('A dormir', ['Dormir', 'Toalla', 'Dormir', 'Toalla', 'Dormir']),
       ]) {
         await tester.tap(tile(game));
         await tester.pumpAndSettle();

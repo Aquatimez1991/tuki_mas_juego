@@ -1,0 +1,135 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'fakes.dart';
+import 'screens.dart';
+
+/// Una partida entera de cada juego, tocando la pantalla.
+void main() {
+  late FakeVoice speech;
+
+  Future<void> open(WidgetTester tester) async =>
+      speech = (await openApp(tester)).speech;
+
+  testWidgets('pedir, cocinar y dar de comer en La mesa', (tester) async {
+    await open(tester);
+    await tester.tap(tile('La mesa'));
+    await tester.pumpAndSettle();
+    Finder scene(String text) => find.bySemanticsLabel(RegExp(text));
+    final wish = ['Sopa', 'Pan', 'Jugo'].singleWhere(
+      (w) => scene(
+        '^En la mesa: .* pide ${w.toLowerCase()}\$',
+      ).evaluate().isNotEmpty,
+    );
+    await tester.tap(word('Cocina'));
+    await tester.pumpAndSettle();
+    await tester.tap(word(wish));
+    await tester.pumpAndSettle();
+    while (scene('^Echar ').evaluate().isNotEmpty) {
+      await tester.tap(scene('^Echar ').first);
+      await tester.pumpAndSettle();
+    }
+    expect(scene('para dar\$'), findsOneWidget);
+    await tester.tap(word('Dar'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(word('Cocina'), findsOneWidget);
+    await tester.pumpAndSettle();
+    expect(scene('^En la mesa: .* pide'), findsOneWidget);
+    expect(scene('pide ${wish.toLowerCase()}'), findsNothing);
+    expect(speech.spoken.take(3), ['La mesa', 'Cocina', wish]);
+    expect(speech.spoken.skip(5), ['Dar', wish]);
+  });
+
+  testWidgets('volver a la mesa por la ventana cambia las palabras', (
+    tester,
+  ) async {
+    await open(tester);
+    await tester.tap(tile('La mesa'));
+    await tester.pumpAndSettle();
+    await tester.tap(word('Cocina'));
+    await tester.pumpAndSettle();
+    expect(word('Sopa'), findsOneWidget);
+    await tester.tap(find.bySemanticsLabel(RegExp('Volver a la mesa')));
+    await tester.pumpAndSettle();
+    expect(word('Ven'), findsOneWidget);
+    expect(word('Sopa'), findsNothing);
+  });
+
+  testWidgets('subir, viajar, elegir parada y bajar en El autobús', (
+    tester,
+  ) async {
+    await open(tester);
+    await tester.tap(tile('El autobús'));
+    await tester.pumpAndSettle();
+    Finder scene(String text) => find.bySemanticsLabel(RegExp(text));
+    expect(scene('^Autobús parado en casa, .* espera\$'), findsOneWidget);
+    await tester.tap(word('Ven'));
+    await tester.pumpAndSettle();
+    final animal = speech.spoken.last;
+    expect(scene('^Autobús parado en casa, $animal quiere'), findsOneWidget);
+    await tester.tap(word('Ir'));
+    await tester.pumpAndSettle();
+    final place = speech.spoken.last;
+    expect(scene('^Quiere ir a'), findsNothing);
+    expect(scene('^Está contento\$'), findsOneWidget);
+    // Se va sin bajar y vuelve eligiendo la parada.
+    await tester.tap(scene('^Ir a ').first);
+    await tester.pumpAndSettle();
+    await tester.tap(scene('^Ir a $place\$'));
+    await tester.pumpAndSettle();
+    await tester.tap(word('Adiós'));
+    await tester.pumpAndSettle();
+    expect(scene('$animal (quiere|ha llegado)'), findsNothing);
+    expect(speech.spoken.take(5), ['El autobús', 'Ven', animal, 'Ir', place]);
+    expect(speech.spoken.skip(6), [place, 'Adiós', animal]);
+  });
+
+  testWidgets('bañarse, acostar a los tres y despertarlos en A dormir', (
+    tester,
+  ) async {
+    await open(tester);
+    await tester.tap(tile('A dormir'));
+    await tester.pumpAndSettle();
+    Finder scene(String text) => find.bySemanticsLabel(RegExp(text));
+    expect(scene('^[A-Z].* en el baño sucio\$'), findsOneWidget);
+    // Con su palabra o tocando la cosa.
+    await tester.tap(word('Ducharse'));
+    await tester.pumpAndSettle();
+    expect(scene('en el baño mojado\$'), findsOneWidget);
+    await tester.tap(scene('^Toalla\$').first);
+    await tester.pumpAndSettle();
+    expect(scene('mojado'), findsNothing);
+    await tester.tap(word('Dientes'));
+    await tester.pumpAndSettle();
+    expect(scene('con los dientes limpios\$'), findsOneWidget);
+    await tester.tap(word('Dormir'));
+    await tester.pumpAndSettle();
+    final animal = speech.spoken.last;
+    expect(scene('^$animal duerme\$'), findsOneWidget);
+    expect(speech.spoken, [
+      'A dormir',
+      'Ducharse',
+      'Toalla',
+      'Dientes',
+      'Dormir',
+      animal,
+    ]);
+    // Por la puerta se vuelve al baño.
+    await tester.tap(scene('^Ir al baño con '));
+    await tester.pumpAndSettle();
+    expect(scene('duerme'), findsNothing);
+    for (var i = 0; i < 2; i++) {
+      await tester.tap(word('Dormir'));
+      await tester.pumpAndSettle();
+    }
+    // Todos en la cama: solo queda despertarse, y «Parar» en su sitio.
+    expect(scene('^Todos duermen'), findsOneWidget);
+    expect(word('Ducharse'), findsNothing);
+    final corner = tester.getBottomRight(word('Parar'));
+    await tester.tap(word('Despertarse'));
+    await tester.pumpAndSettle();
+    expect(word('Despertarse'), findsNothing);
+    expect(word('Ducharse'), findsOneWidget);
+    expect(tester.getBottomRight(word('Parar')), corner);
+    expect(scene('duerme'), findsNothing);
+  });
+}

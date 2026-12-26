@@ -80,65 +80,6 @@ void main() {
     expect(app.tank.fish.single.growth, greaterThan(0));
   });
 
-  testWidgets('pedir, cocinar y dar de comer en La mesa', (tester) async {
-    await open(tester);
-    await tester.tap(tile('La mesa'));
-    await tester.pumpAndSettle();
-    Finder scene(String text) => find.bySemanticsLabel(RegExp(text));
-    final wish = ['Sopa', 'Pan', 'Jugo'].singleWhere(
-      (w) => scene(
-        '^En la mesa: .* pide ${w.toLowerCase()}\$',
-      ).evaluate().isNotEmpty,
-    );
-    await tester.tap(word('Cocina'));
-    await tester.pumpAndSettle();
-    await tester.tap(word(wish));
-    await tester.pumpAndSettle();
-    while (scene('^Echar ').evaluate().isNotEmpty) {
-      await tester.tap(scene('^Echar ').first);
-      await tester.pumpAndSettle();
-    }
-    expect(scene('para dar\$'), findsOneWidget);
-    await tester.tap(word('Dar'));
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 100));
-    expect(word('Cocina'), findsOneWidget);
-    await tester.pumpAndSettle();
-    expect(scene('^En la mesa: .* pide'), findsOneWidget);
-    expect(scene('pide ${wish.toLowerCase()}'), findsNothing);
-    expect(speech.spoken.take(3), ['La mesa', 'Cocina', wish]);
-    expect(speech.spoken.skip(5), ['Dar', wish]);
-  });
-
-  testWidgets('subir, viajar, elegir parada y bajar en El autobús', (
-    tester,
-  ) async {
-    await open(tester);
-    await tester.tap(tile('El autobús'));
-    await tester.pumpAndSettle();
-    Finder scene(String text) => find.bySemanticsLabel(RegExp(text));
-    expect(scene('^Autobús parado en casa, .* espera\$'), findsOneWidget);
-    await tester.tap(word('Ven'));
-    await tester.pumpAndSettle();
-    final animal = speech.spoken.last;
-    expect(scene('^Autobús parado en casa, $animal quiere'), findsOneWidget);
-    await tester.tap(word('Ir'));
-    await tester.pumpAndSettle();
-    final place = speech.spoken.last;
-    expect(scene('^Quiere ir a'), findsNothing);
-    expect(scene('^Está contento\$'), findsOneWidget);
-    // Se va sin bajar y vuelve eligiendo la parada.
-    await tester.tap(scene('^Ir a ').first);
-    await tester.pumpAndSettle();
-    await tester.tap(scene('^Ir a $place\$'));
-    await tester.pumpAndSettle();
-    await tester.tap(word('Adiós'));
-    await tester.pumpAndSettle();
-    expect(scene('$animal (quiere|ha llegado)'), findsNothing);
-    expect(speech.spoken.take(5), ['El autobús', 'Ven', animal, 'Ir', place]);
-    expect(speech.spoken.skip(6), [place, 'Adiós', animal]);
-  });
-
   testWidgets('«Parar» no cambia de sitio entre la hoja y la pecera', (
     tester,
   ) async {
@@ -162,7 +103,7 @@ void main() {
     }
     await tester.tap(word('Terminé'));
     await tester.pumpAndSettle();
-    for (final game in ['El huerto', 'El autobús']) {
+    for (final game in ['El huerto', 'El autobús', 'A dormir']) {
       await tester.tap(tile(game));
       await tester.pumpAndSettle();
       expect(tester.getBottomRight(word('Parar')), corner, reason: game);
