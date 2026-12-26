@@ -1,4 +1,5 @@
 import 'dart:math';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import '../core/app_state.dart';
@@ -42,6 +43,7 @@ class _PlayScreenState extends State<PlayScreen>
   );
   late final Ticker _ticker;
   Duration _last = Duration.zero;
+  late List<Word> _words = _scene.words;
   Word? _suggested;
   Picto? _said;
 
@@ -60,6 +62,10 @@ class _PlayScreenState extends State<PlayScreen>
   }
 
   void _wake() {
+    // También cambian al tocar la escena o cuando algo termina.
+    if (!listEquals(_words, _scene.words)) {
+      setState(() => _words = _scene.words);
+    }
     // Una palabra señalada que ya no viene al caso confundiría.
     if (_suggested != null && _suggested != _scene.hint) {
       setState(() => _suggested = null);
@@ -196,7 +202,7 @@ class _PlayScreenState extends State<PlayScreen>
     // «Parar» es siempre la última: su sitio no cambia entre actividades.
     final words = LayoutBuilder(
       builder: (context, box) {
-        final all = [..._scene.words, Words.stop];
+        final all = [..._words, Words.stop];
         // Con poca altura, el símbolo va al lado de la palabra: siempre se ve.
         final low = landscape && box.maxHeight / all.length < 90;
         final tight = !landscape && box.maxWidth / all.length < 90;
