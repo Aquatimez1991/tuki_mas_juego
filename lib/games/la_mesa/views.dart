@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../../app/theme.dart';
 import '../../core/picto.dart';
 import '../activity.dart';
+import '../animals.dart';
 import '../cells.dart';
 import '../parts.dart';
 import 'table.dart';

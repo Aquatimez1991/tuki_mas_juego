@@ -334,7 +334,12 @@ class _AdultScreenState extends State<AdultScreen> {
                     '• Al «Esperar», el sol se pone y vuelve a salir. Son unos seis segundos: buen momento para mirar juntos y no decir nada.\n'
                     '• Las plantas nunca se secan ni se estropean. La gota avisa de que quieren agua, sin prisa.\n'
                     '• Tocar una planta hace lo que le toca, y tocar el sol es esperar.\n'
-                    '• Lo que cosecha para la sopa y el jugo aparece en su cesta en la cocina de «La mesa». Si no tiene, también se puede cocinar.',
+                    '• Lo que cosecha para la sopa y el jugo aparece en su cesta en la cocina de «La mesa». Si no tiene, también se puede cocinar.\n\n'
+                    'El autobús\n'
+                    '• «Ven» sube a quien espera, «Ir» lo lleva adonde dice su globo y «Adiós» lo baja. «Ayuda» señala cuál sigue.\n'
+                    '• Arriba están las cuatro paradas. Tocar una es ir allí, aunque nadie la haya pedido.\n'
+                    '• Quien no baja sigue dentro tan tranquilo: se puede volver otro rato a su parada.\n'
+                    '• Casa, Escuela, Parque y Tienda salen con las fotos de su tablero, si las tiene. Sirve para contar adónde van a ir hoy.',
                   ),
                   title('Símbolos'),
                   const Text(

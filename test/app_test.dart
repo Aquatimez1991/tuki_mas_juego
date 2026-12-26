@@ -11,34 +11,17 @@ import 'package:tuki_mas_juegos/core/app_state.dart';
 import 'package:tuki_mas_juegos/core/settings.dart';
 import 'package:tuki_mas_juegos/core/tank.dart';
 import 'package:tuki_mas_juegos/core/voice.dart';
-import 'package:tuki_mas_juegos/main.dart';
 import 'fakes.dart';
-
-const tablet = Size(960, 600), phone = Size(390, 780);
+import 'screens.dart';
 
 void main() {
   late FakeVoice speech;
   late MemoryApp app;
 
-  Future<void> open(
-    WidgetTester tester, {
-    Size size = tablet,
-    double text = 1,
-  }) async {
-    tester.view
-      ..physicalSize = size
-      ..devicePixelRatio = 1;
-    tester.platformDispatcher.textScaleFactorTestValue = text;
-    addTearDown(tester.view.reset);
-    addTearDown(tester.platformDispatcher.clearAllTestValues);
-    app = MemoryApp(speech = FakeVoice());
-    await tester.pumpWidget(TukiMasJuegos(app: app));
-    await tester.pumpAndSettle();
+  Future<void> open(WidgetTester tester) async {
+    app = await openApp(tester);
+    speech = app.speech;
   }
-
-  Finder word(String text) => find.byKey(ValueKey(text));
-  Finder tile(String name) =>
-      find.bySemanticsLabel(RegExp('^Jugar a ${RegExp.escape(name)}'));
 
   testWidgets('pedir, ayuda, parar y terminar', (tester) async {
     await open(tester);
@@ -127,6 +110,35 @@ void main() {
     expect(speech.spoken.skip(5), ['Dar', wish]);
   });
 
+  testWidgets('subir, viajar, elegir parada y bajar en El autobús', (
+    tester,
+  ) async {
+    await open(tester);
+    await tester.tap(tile('El autobús'));
+    await tester.pumpAndSettle();
+    Finder scene(String text) => find.bySemanticsLabel(RegExp(text));
+    expect(scene('^Autobús parado en casa, .* espera\$'), findsOneWidget);
+    await tester.tap(word('Ven'));
+    await tester.pumpAndSettle();
+    final animal = speech.spoken.last;
+    expect(scene('^Autobús parado en casa, $animal quiere'), findsOneWidget);
+    await tester.tap(word('Ir'));
+    await tester.pumpAndSettle();
+    final place = speech.spoken.last;
+    expect(scene('^Quiere ir a'), findsNothing);
+    expect(scene('^Está contento\$'), findsOneWidget);
+    // Se va sin bajar y vuelve eligiendo la parada.
+    await tester.tap(scene('^Ir a ').first);
+    await tester.pumpAndSettle();
+    await tester.tap(scene('^Ir a $place\$'));
+    await tester.pumpAndSettle();
+    await tester.tap(word('Adiós'));
+    await tester.pumpAndSettle();
+    expect(scene('$animal (quiere|ha llegado)'), findsNothing);
+    expect(speech.spoken.take(5), ['El autobús', 'Ven', animal, 'Ir', place]);
+    expect(speech.spoken.skip(6), [place, 'Adiós', animal]);
+  });
+
   testWidgets('«Parar» no cambia de sitio entre la hoja y la pecera', (
     tester,
   ) async {
@@ -150,76 +162,14 @@ void main() {
     }
     await tester.tap(word('Terminé'));
     await tester.pumpAndSettle();
-    await tester.tap(tile('El huerto'));
-    await tester.pumpAndSettle();
-    expect(tester.getBottomRight(word('Parar')), corner);
+    for (final game in ['El huerto', 'El autobús']) {
+      await tester.tap(tile(game));
+      await tester.pumpAndSettle();
+      expect(tester.getBottomRight(word('Parar')), corner, reason: game);
+      await tester.tap(word('Terminé'));
+      await tester.pumpAndSettle();
+    }
   });
-
-  for (final (name, size, text) in [
-    ('tablet', tablet, 1.0),
-    ('teléfono', phone, 1.0),
-    ('teléfono horizontal', const Size(780, 360), 1.0),
-    ('tablet vertical', const Size(533, 853), 1.0),
-    ('tablet con texto ampliado', tablet, 1.6),
-    ('teléfono con texto ampliado', phone, 1.6),
-  ]) {
-    testWidgets('cabe en $name y cumple tamaños y etiquetas', (tester) async {
-      final semantics = tester.ensureSemantics();
-      await open(tester, size: size, text: text);
-      Future<void> check() async {
-        expect(tester.takeException(), isNull);
-        await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
-        await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
-      }
-
-      await check();
-      // La hoja, la pecera y los adornos; la mesa, la cocina y la tabla; el
-      // huerto vacío, recién sembrado y crecido.
-      for (final (game, steps) in const [
-        ('Mi pecera', <String>[]),
-        ('Mi pecera', ['Ir']),
-        ('Mi pecera', ['Poner']),
-        ('La mesa', ['Ven', 'Ven']),
-        ('La mesa', ['Cocina', 'Pan']),
-        ('La mesa', ['Cocina', 'Jugo', 'Jugo', 'Jugo']),
-        ('El huerto', <String>[]),
-        ('El huerto', ['Sembrar', 'Sembrar', 'Sembrar']),
-        ('El huerto', ['Regar', 'Esperar', 'Regar', 'Esperar', 'Cosechar']),
-      ]) {
-        await tester.tap(tile(game));
-        await tester.pumpAndSettle();
-        for (final step in steps) {
-          await tester.tap(word(step));
-          await tester.pumpAndSettle();
-        }
-        await check();
-        expect({
-          for (final support in ['Ayuda', 'Mis palabras', 'Terminé'])
-            tester.getSize(word(support)).height,
-        }, hasLength(1));
-        // Una palabra sin su símbolo no le sirve a quien no lee.
-        for (final button in find.byType(PictoButton).evaluate()) {
-          final image = find.descendant(
-            of: find.byWidget(button.widget),
-            matching: find.byType(PictoImage),
-          );
-          expect(
-            tester.getSize(image).shortestSide,
-            greaterThanOrEqualTo(24),
-            reason: (button.widget as PictoButton).label,
-          );
-        }
-        await tester.tap(word('Mis palabras'));
-        await tester.pumpAndSettle();
-        await check();
-        await tester.tap(find.text('Volver al juego'));
-        await tester.pumpAndSettle();
-        await tester.tap(word('Terminé'));
-        await tester.pumpAndSettle();
-      }
-      semantics.dispose();
-    });
-  }
 
   testWidgets('sin animaciones en Android, los juegos no se mueven', (
     tester,

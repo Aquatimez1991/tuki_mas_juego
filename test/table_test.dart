@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:tuki_mas_juegos/core/picto.dart';
 import 'package:tuki_mas_juegos/core/settings.dart';
 import 'package:tuki_mas_juegos/games/activity.dart';
+import 'package:tuki_mas_juegos/games/animals.dart';
 import 'package:tuki_mas_juegos/games/la_mesa/table.dart';
 
 void main() {

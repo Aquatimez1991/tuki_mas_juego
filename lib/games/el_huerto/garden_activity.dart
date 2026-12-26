@@ -31,7 +31,7 @@ class GardenActivity extends ScriptedActivity {
   /// Pequeños saltos: de cada planta y de la cesta.
   final Map<Plot, double> nods = {};
   double bounce = 0;
-  final List<Crop> _crops = [];
+  late final Bag<Crop> _crops = Bag(Crop.values, setup.random);
 
   /// Plantas de lo que está en marcha: tocarlas otra vez no lo adelanta.
   final Set<Plot> _busy = {};
@@ -70,17 +70,6 @@ class GardenActivity extends ScriptedActivity {
     };
     return 'Huerto: ${plots.map(state).join(', ')}. '
         '${garden.basket.isEmpty ? 'Cesta vacía' : 'Cesta con ${garden.basket.length}'}';
-  }
-
-  /// Sin repetir hasta que hayan salido las demás, ni dos iguales a la vez.
-  Crop _next() {
-    bool absent(Crop crop) => !plots.any((p) => p.crop == crop);
-    if (!_crops.any(absent)) {
-      _crops.addAll([...Crop.values]..shuffle(setup.random));
-    }
-    final crop = _crops.firstWhere(absent);
-    _crops.remove(crop);
-    return crop;
   }
 
   // ---- Palabras
@@ -136,7 +125,8 @@ class GardenActivity extends ScriptedActivity {
   ]);
 
   Crop _sow(Plot plot) {
-    final crop = _next();
+    // Nunca dos plantas iguales a la vez.
+    final crop = _crops.draw((c) => !plots.any((p) => p.crop == c));
     plot
       ..crop = crop
       ..grown = 0;

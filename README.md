@@ -7,7 +7,8 @@ las otras.
 
 Tuki Juegos tiene juegos cortos para practicar palabras. Aquí van los que
 cuentan algo más largo: pintar un pez y cuidarlo, cocinar y dar de comer,
-sembrar y cosechar. Son pocos, para que la portada no se llene.
+sembrar y cosechar, llevar a cada uno a su sitio. Son pocos, para que la portada
+no se llene.
 
 ## «Mi pecera»
 
@@ -82,6 +83,29 @@ Tres trozos de tierra y una cesta que siguen ahí al volver.
 - La cesta no se gasta al cocinar. Se guarda en `huerto.json`, solo en el
   dispositivo. El adulto puede vaciar el huerto.
 
+## «El autobús»
+
+El niño conduce: sube a quien espera, lo lleva adonde quiere ir y lo despide.
+
+| Palabra | Qué pasa |
+| --- | --- |
+| Ven | Sube quien espera en la parada y se asoma a su ventana (hasta tres) |
+| Ir | Viaja adonde dice el globo, y lo nombra: «Ir, Parque» |
+| Adiós | Baja quien ha llegado, salta de contento y se va |
+| Parar | Todo quieto; «Ir» o tocar la escena siguen el viaje |
+
+- Las paradas son Casa, Escuela, Parque y Tienda, con el símbolo o la foto del
+  tablero del niño: puede ser su casa y su escuela de verdad.
+- Solo hay un globo a la vez: el de quien ha llegado o el de quien subió antes.
+- Las paradas están arriba, para elegir otra tocándola. De camino también vale,
+  y la marcada es siempre adonde va o donde está.
+- El autobús se queda en el centro y pasa la calle, sin prisa: unos seis
+  segundos entre paradas. «Ir» otra vez no se salta el viaje; «Ven» y «Adiós»
+  sí lo dan por hecho.
+- Quien no baja en su parada sigue dentro y se puede volver. Nadie espera a un
+  autobús lleno, y a quien se quedó esperando se le encuentra a la vuelta.
+- Son los diez animales de «La mesa», sin repetir. No guarda nada.
+
 ## Reglas para todos los juegos
 
 - Sin tiempo límite, puntos, errores ni castigos.
@@ -111,10 +135,11 @@ usa, qué cambia con cada una, cómo se detiene y cómo se dibuja. Se registra e
 `lib/games/games.dart` y las pruebas generales se le aplican solas. La
 pantalla, la voz y los apoyos son comunes.
 
-Si la escena se hace con pictogramas que se mueven por pasos, como «La mesa» y
-«El huerto», `ScriptedActivity` (`lib/games/script.dart`) ya resuelve cómo se
+Si la escena se hace con pictogramas que se mueven por pasos, como «La mesa»,
+«El huerto» y «El autobús», `ScriptedActivity` (`lib/games/script.dart`) ya resuelve cómo se
 encadenan los pasos, se detienen y siguen, y `lib/games/parts.dart` tiene las
-piezas: globos, cesta y decorados.
+piezas: globos, cesta y decorados. Los animales están en
+`lib/games/animals.dart`.
 
 ## Código que viene de Tuki Juegos
 
@@ -136,4 +161,4 @@ flutter build apk --release
 Pictogramas de Sergio Palao, propiedad del Gobierno de Aragón, difundidos por
 [ARASAAC](https://arasaac.org) con licencia Creative Commons BY-NC-SA: no se
 permite el uso comercial. Detalle en `assets/pictograms/CREDITOS.md`. Los peces,
-los adornos, los fondos y el icono son propios.
+los adornos, el autobús, los fondos y el icono son propios.

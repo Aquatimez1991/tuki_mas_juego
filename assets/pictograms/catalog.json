@@ -621,5 +621,72 @@
     "source": "https://arasaac.org/pictograms/es/8592",
     "license": "CC BY-NC-SA",
     "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Adiós": {
+    "id": 6028,
+    "asset": "assets/pictograms/6028.png",
+    "keywords": [
+      "adiós",
+      "hasta luego",
+      "hasta la vista"
+    ],
+    "source": "https://arasaac.org/pictograms/es/6028",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Casa": {
+    "id": 6964,
+    "asset": "assets/pictograms/6964.png",
+    "keywords": [
+      "casa"
+    ],
+    "source": "https://arasaac.org/pictograms/es/6964",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Escuela": {
+    "id": 32446,
+    "asset": "assets/pictograms/32446.png",
+    "keywords": [
+      "colegio",
+      "escuela",
+      "instituto"
+    ],
+    "source": "https://arasaac.org/pictograms/es/32446",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Parque": {
+    "id": 2859,
+    "asset": "assets/pictograms/2859.png",
+    "keywords": [
+      "parque"
+    ],
+    "source": "https://arasaac.org/pictograms/es/2859",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Tienda": {
+    "id": 35695,
+    "asset": "assets/pictograms/35695.png",
+    "keywords": [
+      "tienda",
+      "comercio"
+    ],
+    "source": "https://arasaac.org/pictograms/es/35695",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Autobús": {
+    "id": 2262,
+    "asset": "assets/pictograms/2262.png",
+    "keywords": [
+      "autobús",
+      "colectivo",
+      "micro"
+    ],
+    "source": "https://arasaac.org/pictograms/es/2262",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
   }
 }

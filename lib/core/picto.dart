@@ -51,6 +51,12 @@ abstract final class Words {
   static const strawberry = Word('Fresa', 2400, _noun, ['Frutilla']);
   static const corn = Word('Maíz', 7150, _noun, ['Choclo', 'Elote']);
   static const basket = Word('Cesta', 3012, _noun, ['Canasta']);
+  static const bye = Word('Adiós', 6028, Colors.white, ['Chao', 'Chau']);
+  static const home = Word('Casa', 6964, _noun);
+  static const school = Word('Escuela', 32446, _noun, ['Colegio', 'Cole']);
+  static const park = Word('Parque', 2859, _noun);
+  static const shop = Word('Tienda', 35695, _noun);
+  static const bus = Word('Autobús', 2262, _noun, ['Bus', 'Colectivo']);
   static const happy = Word('Contento', 35547, _description, ['Feliz']);
 
   /// «Mis palabras» mientras no se traiga el tablero del niño.

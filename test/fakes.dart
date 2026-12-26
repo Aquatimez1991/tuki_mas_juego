@@ -43,8 +43,9 @@ class FakeVoice implements VoiceBackend {
 
 /// No escribe en disco: las pruebas de pantalla usan un reloj simulado.
 class MemoryApp extends AppState {
-  MemoryApp(FakeVoice voice)
-    : super(directory: Directory('no-existe'), voice: Voice(voice));
+  final FakeVoice speech;
+  MemoryApp(this.speech)
+    : super(directory: Directory('no-existe'), voice: Voice(speech));
   Settings _value = const Settings();
   @override
   Settings get settings => _value;

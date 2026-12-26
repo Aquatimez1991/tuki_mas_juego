@@ -21,6 +21,22 @@ class Beat {
 /// Sube y baja una vez.
 double hump(double t) => t <= 0 || t >= 1 ? 0 : sin(pi * t);
 
+/// Va sacando de [all], sin repetir hasta que hayan salido los demás.
+class Bag<T> {
+  final List<T> all;
+  final Random random;
+  final List<T> _left = [];
+  Bag(this.all, this.random);
+
+  /// Saca uno que cumpla [free]: alguno tiene que cumplirlo.
+  T draw(bool Function(T) free) {
+    if (!_left.any(free)) _left.addAll([...all]..shuffle(random));
+    final next = _left.firstWhere(free);
+    _left.remove(next);
+    return next;
+  }
+}
+
 /// Escena que cumple cada petición paso a paso y luego se queda en calma.
 abstract class ScriptedActivity extends Activity {
   final ActivitySetup setup;
