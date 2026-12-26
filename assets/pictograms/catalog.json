@@ -1,0 +1,220 @@
+{
+  "Más": {
+    "id": 3220,
+    "asset": "assets/pictograms/3220.png",
+    "keywords": [
+      "más",
+      "+"
+    ],
+    "source": "https://arasaac.org/pictograms/es/3220",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Parar": {
+    "id": 7196,
+    "asset": "assets/pictograms/7196.png",
+    "keywords": [
+      "parar",
+      "detener"
+    ],
+    "source": "https://arasaac.org/pictograms/es/7196",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Ir": {
+    "id": 8142,
+    "asset": "assets/pictograms/8142.png",
+    "keywords": [
+      "ir"
+    ],
+    "source": "https://arasaac.org/pictograms/es/8142",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "ayudar": {
+    "id": 32648,
+    "asset": "assets/pictograms/32648.png",
+    "keywords": [
+      "ayudar"
+    ],
+    "source": "https://arasaac.org/pictograms/es/32648",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "terminar": {
+    "id": 28429,
+    "asset": "assets/pictograms/28429.png",
+    "keywords": [
+      "terminar",
+      "acabar",
+      "finalizar",
+      "¡se acabó!",
+      "se acabó",
+      "¡basta ya!",
+      "basta ya",
+      "ya está"
+    ],
+    "source": "https://arasaac.org/pictograms/es/28429",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "querer": {
+    "id": 5441,
+    "asset": "assets/pictograms/5441.png",
+    "keywords": [
+      "querer",
+      "desear",
+      "pedir",
+      "yo quiero"
+    ],
+    "source": "https://arasaac.org/pictograms/es/5441",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón",
+    "selectionReason": "Petición, frente al sentido afectivo de querer."
+  },
+  "rechazar": {
+    "id": 6156,
+    "asset": "assets/pictograms/6156.png",
+    "keywords": [
+      "yo no quiero",
+      "no querer",
+      "no quiero"
+    ],
+    "source": "https://arasaac.org/pictograms/es/6156",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón",
+    "selectionReason": "Rechazo expresado por la persona."
+  },
+  "Sí": {
+    "id": 5584,
+    "asset": "assets/pictograms/5584.png",
+    "keywords": [
+      "sí"
+    ],
+    "source": "https://arasaac.org/pictograms/es/5584",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "No": {
+    "id": 5526,
+    "asset": "assets/pictograms/5526.png",
+    "keywords": [
+      "no"
+    ],
+    "source": "https://arasaac.org/pictograms/es/5526",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "gustar": {
+    "id": 37826,
+    "asset": "assets/pictograms/37826.png",
+    "keywords": [
+      "gustar",
+      "me gusta eso"
+    ],
+    "source": "https://arasaac.org/pictograms/es/37826",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "no gustar": {
+    "id": 37825,
+    "asset": "assets/pictograms/37825.png",
+    "keywords": [
+      "no gustar",
+      "no me gusta eso"
+    ],
+    "source": "https://arasaac.org/pictograms/es/37825",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "otro": {
+    "id": 17054,
+    "asset": "assets/pictograms/17054.png",
+    "keywords": [
+      "otro",
+      "otra"
+    ],
+    "source": "https://arasaac.org/pictograms/es/17054",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Descansar": {
+    "id": 16643,
+    "asset": "assets/pictograms/16643.png",
+    "keywords": [
+      "descansar",
+      "reposar"
+    ],
+    "source": "https://arasaac.org/pictograms/es/16643",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "hablar": {
+    "id": 6517,
+    "asset": "assets/pictograms/6517.png",
+    "keywords": [
+      "hablar",
+      "conversar",
+      "charlar",
+      "dialogar"
+    ],
+    "source": "https://arasaac.org/pictograms/es/6517",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "inodoro": {
+    "id": 2430,
+    "asset": "assets/pictograms/2430.png",
+    "keywords": [
+      "váter",
+      "inodoro",
+      "water",
+      "retrete"
+    ],
+    "source": "https://arasaac.org/pictograms/es/2430",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Agua": {
+    "id": 32464,
+    "asset": "assets/pictograms/32464.png",
+    "keywords": [
+      "agua"
+    ],
+    "source": "https://arasaac.org/pictograms/es/32464",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Comer": {
+    "id": 6456,
+    "asset": "assets/pictograms/6456.png",
+    "keywords": [
+      "comer"
+    ],
+    "source": "https://arasaac.org/pictograms/es/6456",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Dibujar": {
+    "id": 8088,
+    "asset": "assets/pictograms/8088.png",
+    "keywords": [
+      "dibujar"
+    ],
+    "source": "https://arasaac.org/pictograms/es/8088",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Poner": {
+    "id": 6989,
+    "asset": "assets/pictograms/6989.png",
+    "keywords": [
+      "poner",
+      "colocar",
+      "situar"
+    ],
+    "source": "https://arasaac.org/pictograms/es/6989",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  }
+}

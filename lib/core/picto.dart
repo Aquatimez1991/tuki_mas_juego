@@ -1,0 +1,77 @@
+import 'package:flutter/material.dart';
+
+/// Palabra de los juegos, con su símbolo de ARASAAC incluido en la aplicación.
+class Word {
+  final String text;
+  final int symbol;
+  final Color color;
+
+  /// Otras formas de decirlo que puede tener el tablero del niño.
+  final List<String> also;
+  const Word(
+    this.text,
+    this.symbol, [
+    this.color = Colors.white,
+    this.also = const [],
+  ]);
+}
+
+abstract final class Words {
+  // Mismas etiquetas, símbolos y colores que las plantillas de Tuki Tuki.
+  static const _verb = Color(0xFFB0F2B6), _noun = Color(0xFFFFD1A9);
+  static const more = Word('Más', 3220);
+  static const stop = Word('Parar', 7196, _verb);
+  static const go = Word('Ir', 8142, _verb);
+  static const help = Word('Ayuda', 32648);
+  static const done = Word('Terminé', 28429, _verb);
+  static const other = Word('Otro', 17054);
+  static const draw = Word('Dibujar', 8088, _verb, ['Pintar']);
+  static const eat = Word('Comer', 6456, _verb);
+  static const put = Word('Poner', 6989, _verb);
+
+  /// «Mis palabras» mientras no se traiga el tablero del niño.
+  static const basics = [
+    Word('Quiero', 5441, _verb),
+    Word('No quiero', 6156, _verb),
+    Word('Sí', 5584),
+    Word('No', 5526),
+    more,
+    stop,
+    other,
+    Word('Me gusta', 37826, _verb),
+    Word('No me gusta', 37825, _verb),
+    Word('Descansar', 16643, _verb),
+    Word('Agua', 32464, _noun),
+    Word('Baño', 2430, _noun),
+  ];
+}
+
+/// Palabra lista para mostrarse y decirse.
+class Picto {
+  final String text;
+  final ImageProvider? image;
+
+  /// Voz grabada por la familia, o nulo para la voz del dispositivo.
+  final String? recording;
+  final Color color;
+
+  /// Foto tomada por la familia, no un símbolo.
+  final bool photo;
+
+  /// Página que abre si es una carpeta.
+  final int? opens;
+  const Picto(
+    this.text, {
+    this.image,
+    this.recording,
+    this.color = Colors.white,
+    this.photo = false,
+    this.opens,
+  });
+  Picto.bundled(Word word)
+    : this(
+        word.text,
+        image: AssetImage('assets/pictograms/${word.symbol}.png'),
+        color: word.color,
+      );
+}

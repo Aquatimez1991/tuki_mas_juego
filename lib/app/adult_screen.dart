@@ -1,0 +1,312 @@
+import 'dart:io';
+import 'package:file_selector/file_selector.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
+import '../core/app_state.dart';
+import '../core/picto.dart';
+import '../core/settings.dart';
+import '../core/tank.dart';
+import '../core/tuki_copy.dart';
+
+/// Abre el selector de Android. Devuelve nulo si se cancela.
+Future<Uint8List?> pickCopy() async {
+  final file = await openFile(
+    acceptedTypeGroups: const [
+      XTypeGroup(
+        label: 'Copia de Tuki Tuki',
+        extensions: ['zip'],
+        // Algunas aplicaciones no etiquetan bien los ZIP.
+        mimeTypes: ['application/zip', 'application/octet-stream'],
+      ),
+    ],
+  );
+  if (file == null) return null;
+  final bytes = await file.readAsBytes();
+  try {
+    // El selector deja otra copia, con fotos y voces, en la caché.
+    final copy = File(file.path);
+    await copy.delete();
+    // Su carpeta, solo si queda vacía.
+    await copy.parent.delete();
+  } on FileSystemException {
+    // Android también vacía esa carpeta.
+  }
+  return bytes;
+}
+
+class AdultScreen extends StatefulWidget {
+  final AppState app;
+  final Future<Uint8List?> Function() pick;
+  const AdultScreen({super.key, required this.app, this.pick = pickCopy});
+  @override
+  State<AdultScreen> createState() => _AdultScreenState();
+}
+
+class _AdultScreenState extends State<AdultScreen> {
+  bool _busy = false;
+  String? _message;
+  late double _volume = widget.app.settings.volume;
+
+  Future<void> _run(Future<String?> Function() action) async {
+    setState(() {
+      _busy = true;
+      _message = null;
+    });
+    String? message;
+    try {
+      message = await action();
+    } on CopyException catch (error) {
+      message = error.message;
+    } catch (_) {
+      message = 'No se pudo completar. No se cambió nada.';
+    }
+    if (mounted) {
+      setState(() {
+        _busy = false;
+        _message = message;
+        _volume = widget.app.settings.volume;
+      });
+    }
+  }
+
+  Future<String?> _import() async {
+    final bytes = await widget.pick();
+    if (bytes == null) return null;
+    final profiles = await compute(readTukiCopy, bytes);
+    if (!mounted) return null;
+    final profile = profiles.length == 1
+        ? profiles.single
+        : await showDialog<CopyProfile>(
+            context: context,
+            builder: (context) => SimpleDialog(
+              title: const Text('¿Quién va a jugar?'),
+              children: [
+                for (final profile in profiles)
+                  SimpleDialogOption(
+                    onPressed: () => Navigator.pop(context, profile),
+                    padding: const EdgeInsets.all(20),
+                    child: Text(profile.name),
+                  ),
+              ],
+            ),
+          );
+    if (profile == null) return null;
+    await widget.app.useBoard(profile);
+    return 'Listo. Los juegos ya usan el tablero de ${profile.name}.';
+  }
+
+  Future<bool> _confirm(String title, String content, String action) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(title),
+        content: Text(content),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('Conservar'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: Text(action),
+          ),
+        ],
+      ),
+    );
+    return confirmed ?? false;
+  }
+
+  Future<String?> _emptyTank() async {
+    final confirmed = await _confirm(
+      'Vaciar la pecera',
+      'Se borran los peces pintados y los adornos. No se pueden recuperar. '
+          'Conviene que el niño lo sepa antes.',
+      'Vaciar',
+    );
+    if (confirmed) await widget.app.emptyTank();
+    return null;
+  }
+
+  Future<String?> _remove() async {
+    final confirmed = await _confirm(
+      'Quitar el tablero',
+      'Se borra de los juegos, con sus fotos y voces. En Tuki Tuki no '
+          'cambia nada y puedes volver a traerlo.',
+      'Quitar',
+    );
+    if (!confirmed) return null;
+    await widget.app.removeBoard();
+    return 'Los juegos usan ahora los símbolos incluidos.';
+  }
+
+  void _update(Settings settings) =>
+      _run(() => widget.app.update(settings).then((_) => null));
+
+  @override
+  Widget build(BuildContext context) {
+    final app = widget.app;
+    Widget title(String text) => Padding(
+      padding: const EdgeInsets.only(top: 28, bottom: 8),
+      child: Text(text, style: Theme.of(context).textTheme.titleLarge),
+    );
+    return PopScope(
+      canPop: !_busy,
+      child: Scaffold(
+        appBar: AppBar(title: const Text('Para el adulto')),
+        body: SafeArea(
+          child: ListenableBuilder(
+            listenable: Listenable.merge([app, app.voice.available]),
+            builder: (context, _) {
+              final board = app.board, settings = app.settings;
+              return ListView(
+                padding: const EdgeInsets.fromLTRB(20, 0, 20, 32),
+                children: [
+                  title('Tablero de Tuki Tuki'),
+                  Text(
+                    board == null
+                        ? 'Los juegos usan los símbolos incluidos. Trae una copia para '
+                              'usar los mismos símbolos, fotos y voces que en Tuki Tuki.'
+                        : 'Se usa el tablero de ${board.child}: '
+                              '${_count(board.words.length, 'palabra', 'palabras')}, '
+                              '${_count(board.photos.length, 'foto propia', 'fotos propias')} y '
+                              '${_count(board.recordings, 'voz grabada', 'voces grabadas')}. '
+                              'Si cambias algo en Tuki Tuki, trae una copia nueva.',
+                  ),
+                  const SizedBox(height: 8),
+                  const Text(
+                    'En Tuki Tuki: Acceso de adulto → Copia y PIN → Guardar copia.',
+                  ),
+                  const SizedBox(height: 12),
+                  Wrap(
+                    spacing: 12,
+                    runSpacing: 8,
+                    children: [
+                      FilledButton.icon(
+                        onPressed: _busy ? null : () => _run(_import),
+                        icon: const Icon(Icons.folder_open),
+                        label: Text(
+                          board == null
+                              ? 'Traer una copia'
+                              : 'Traer otra copia',
+                        ),
+                      ),
+                      if (board != null)
+                        OutlinedButton(
+                          onPressed: _busy ? null : () => _run(_remove),
+                          child: const Text('Quitar el tablero'),
+                        ),
+                    ],
+                  ),
+                  if (_message != null)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 12),
+                      child: Semantics(
+                        liveRegion: true,
+                        child: Text(
+                          _message!,
+                          style: Theme.of(context).textTheme.titleMedium,
+                        ),
+                      ),
+                    ),
+                  title('Movimiento'),
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: SegmentedButton<Motion>(
+                      showSelectedIcon: false,
+                      segments: const [
+                        ButtonSegment(
+                          value: Motion.normal,
+                          label: Text('Normal'),
+                        ),
+                        ButtonSegment(value: Motion.soft, label: Text('Lento')),
+                        ButtonSegment(
+                          value: Motion.still,
+                          label: Text('Sin animación'),
+                        ),
+                      ],
+                      selected: {settings.motion},
+                      onSelectionChanged: _busy
+                          ? null
+                          : (v) => _update(settings.copyWith(motion: v.single)),
+                    ),
+                  ),
+                  title('Mi pecera'),
+                  Text(
+                    app.tank.isEmpty
+                        ? 'Todavía no hay peces. Se guardan solos en este '
+                              'dispositivo.'
+                        : 'Hay ${_count(app.tank.fish.length, 'pez', 'peces')} y '
+                              '${_count(app.tank.decor.length, 'adorno', 'adornos')}. '
+                              'Se guardan solos en este dispositivo.',
+                  ),
+                  if (!app.tank.isEmpty)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 8),
+                      child: Align(
+                        alignment: Alignment.centerLeft,
+                        child: OutlinedButton(
+                          onPressed: _busy ? null : () => _run(_emptyTank),
+                          child: const Text('Vaciar la pecera'),
+                        ),
+                      ),
+                    ),
+                  title('Voz'),
+                  if (!app.voice.available.value)
+                    const Text(
+                      'Este dispositivo no tiene voz en español. Instálala en los '
+                      'ajustes de Android; las voces grabadas sí suenan.',
+                    ),
+                  Row(
+                    children: [
+                      const Icon(Icons.volume_down),
+                      Expanded(
+                        child: Slider(
+                          value: _volume,
+                          divisions: 10,
+                          label: '${(_volume * 100).round()} %',
+                          semanticFormatterCallback: (v) =>
+                              'Volumen ${(v * 100).round()} %',
+                          onChanged: _busy
+                              ? null
+                              : (v) => setState(() => _volume = v),
+                          onChangeEnd: (v) =>
+                              _update(settings.copyWith(volume: v)),
+                        ),
+                      ),
+                      const Icon(Icons.volume_up),
+                    ],
+                  ),
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: OutlinedButton(
+                      onPressed: () => app.voice.say([app.picto(Words.more)]),
+                      child: const Text('Probar con «Más»'),
+                    ),
+                  ),
+                  title('Cómo jugar'),
+                  const Text(
+                    '• Espera unos segundos antes de ayudar. No hay respuestas malas ni prisa.\n'
+                    '• «Ayuda» señala qué puede probar.\n'
+                    '• Si toca «Terminé», el juego se cierra. Conviene respetarlo.\n\n'
+                    'Mi pecera\n'
+                    '• Cualquier dibujo puede nadar: no hace falta que parezca un pez ni corregirlo.\n'
+                    '• Los peces no enferman ni pasan hambre. Se cuidan por gusto, no por obligación.\n'
+                    '• Se tocan, se llevan de un sitio a otro y acuden al dedo. Los adornos también se mueven.\n'
+                    '• Todo se guarda solo. Con ${Tank.capacity} peces, «Dibujar» trae uno para pintarlo otra vez.',
+                  ),
+                  title('Símbolos'),
+                  const Text(
+                    'Pictogramas: Sergio Palao · ARASAAC (arasaac.org) · Gobierno de Aragón · CC BY-NC-SA.',
+                  ),
+                ],
+              );
+            },
+          ),
+        ),
+      ),
+    );
+  }
+
+  static String _count(int n, String one, String many) =>
+      '$n ${n == 1 ? one : many}';
+}
