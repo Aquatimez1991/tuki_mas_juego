@@ -6,8 +6,8 @@ símbolos, fotos y voces, pero son aplicaciones separadas y ninguna necesita a
 las otras.
 
 Tuki Juegos tiene juegos cortos para practicar palabras. Aquí van los que
-tienen un mundo propio que sigue ahí al volver. Son pocos, para que la portada
-no se llene.
+cuentan algo más largo: pintar un pez y cuidarlo, cocinar y dar de comer. Son
+pocos, para que la portada no se llene.
 
 ## «Mi pecera»
 
@@ -30,6 +30,30 @@ El niño pinta sus peces y los cuida en una pecera que sigue ahí al volver.
   en la hoja, también después de «Terminé».
 - Se guardan los trazos en `pecera.json`, solo en el dispositivo. El adulto
   puede vaciarla.
+
+## «La mesa»
+
+Un animal pide comida, el niño la cocina y se la da. Come, se pone contento, se
+va y llega otro.
+
+| Dónde | Palabras | Qué pasa |
+| --- | --- | --- |
+| Mesa | Ven · Cocina · Parar | Ven trae otro animal (hasta tres); Cocina lleva a cocinar |
+| Cocina | Sopa · Pan · Jugo · Dar · Parar | Se elige la comida, se echan dos ingredientes y Dar la sirve |
+
+- Todo son pictogramas con movimientos sencillos: caminan, se agachan a comer y
+  saltan de contentos. La comida se ve con el símbolo o la foto del tablero del
+  niño, igual en el globo, en el botón y en el plato.
+- En la cocina una ventana enseña quién espera y qué quiere: no hay que
+  acordarse.
+- Los ingredientes se tocan. También vale repetir la palabra: «Sopa» otra vez
+  echa el siguiente, así que se puede jugar entero sin tocar la escena.
+- Si le da otra cosa, se la come igual y sigue pidiendo la suya.
+- «Parar» deja a todos donde están; tocar un animal lo sigue y otra palabra lo
+  da por hecho. En la cocina vuelve a la mesa, y lo que se cocinaba espera.
+- Vienen diez animales antes de repetir. La comida nunca es un animal: son los
+  invitados.
+- No guarda nada: cada vez empieza con alguien nuevo en la mesa.
 
 ## Reglas para todos los juegos
 
@@ -80,4 +104,4 @@ flutter build apk --release
 Pictogramas de Sergio Palao, propiedad del Gobierno de Aragón, difundidos por
 [ARASAAC](https://arasaac.org) con licencia Creative Commons BY-NC-SA: no se
 permite el uso comercial. Detalle en `assets/pictograms/CREDITOS.md`. Los peces,
-los adornos y el icono son propios.
+los adornos, los fondos y el icono son propios.

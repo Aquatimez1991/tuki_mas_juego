@@ -97,6 +97,36 @@ void main() {
     expect(app.tank.fish.single.growth, greaterThan(0));
   });
 
+  testWidgets('pedir, cocinar y dar de comer en La mesa', (tester) async {
+    await open(tester);
+    await tester.tap(tile('La mesa'));
+    await tester.pumpAndSettle();
+    Finder scene(String text) => find.bySemanticsLabel(RegExp(text));
+    final wish = ['Sopa', 'Pan', 'Jugo'].singleWhere(
+      (w) => scene(
+        '^En la mesa: .* pide ${w.toLowerCase()}\$',
+      ).evaluate().isNotEmpty,
+    );
+    await tester.tap(word('Cocina'));
+    await tester.pumpAndSettle();
+    await tester.tap(word(wish));
+    await tester.pumpAndSettle();
+    while (scene('^Echar ').evaluate().isNotEmpty) {
+      await tester.tap(scene('^Echar ').first);
+      await tester.pumpAndSettle();
+    }
+    expect(scene('para dar\$'), findsOneWidget);
+    await tester.tap(word('Dar'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(word('Cocina'), findsOneWidget);
+    await tester.pumpAndSettle();
+    expect(scene('^En la mesa: .* pide'), findsOneWidget);
+    expect(scene('pide ${wish.toLowerCase()}'), findsNothing);
+    expect(speech.spoken.take(3), ['La mesa', 'Cocina', wish]);
+    expect(speech.spoken.skip(5), ['Dar', wish]);
+  });
+
   testWidgets('«Parar» no cambia de sitio entre la hoja y la pecera', (
     tester,
   ) async {
@@ -105,6 +135,15 @@ void main() {
     await tester.pumpAndSettle();
     final corner = tester.getBottomRight(word('Parar'));
     for (final next in ['Ir', 'Poner', 'Dibujar', 'Otro', 'Parar']) {
+      await tester.tap(word(next));
+      await tester.pumpAndSettle();
+      expect(tester.getBottomRight(word('Parar')), corner, reason: next);
+    }
+    await tester.tap(word('Terminé'));
+    await tester.pumpAndSettle();
+    await tester.tap(tile('La mesa'));
+    await tester.pumpAndSettle();
+    for (final next in ['Ven', 'Cocina', 'Sopa', 'Parar']) {
       await tester.tap(word(next));
       await tester.pumpAndSettle();
       expect(tester.getBottomRight(word('Parar')), corner, reason: next);
@@ -129,13 +168,16 @@ void main() {
       }
 
       await check();
-      // La hoja, la pecera y los adornos.
-      for (final steps in const [
-        <String>[],
-        ['Ir'],
-        ['Poner'],
+      // La hoja, la pecera y los adornos; la mesa, la cocina y la tabla.
+      for (final (game, steps) in const [
+        ('Mi pecera', <String>[]),
+        ('Mi pecera', ['Ir']),
+        ('Mi pecera', ['Poner']),
+        ('La mesa', ['Ven', 'Ven']),
+        ('La mesa', ['Cocina', 'Pan']),
+        ('La mesa', ['Cocina', 'Jugo', 'Jugo', 'Jugo']),
       ]) {
-        await tester.tap(tile('Mi pecera'));
+        await tester.tap(tile(game));
         await tester.pumpAndSettle();
         for (final step in steps) {
           await tester.tap(word(step));

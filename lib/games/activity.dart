@@ -12,6 +12,9 @@ class ActivitySetup {
   /// Nombra algo que apareció al tocar la escena.
   final void Function(Picto) say;
 
+  /// La palabra como la conoce el niño.
+  final Picto Function(Word) picto;
+
   /// Pecera del niño y cómo guardarla.
   final Tank tank;
   final VoidCallback saveTank;
@@ -19,6 +22,7 @@ class ActivitySetup {
     this.motion = Motion.normal,
     Random? random,
     this.say = _ignore,
+    this.picto = Picto.bundled,
     Tank? tank,
     this.saveTank = _nothing,
   }) : random = random ?? Random(),

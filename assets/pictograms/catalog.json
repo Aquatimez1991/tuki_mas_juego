@@ -216,5 +216,273 @@
     "source": "https://arasaac.org/pictograms/es/6989",
     "license": "CC BY-NC-SA",
     "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "venir": {
+    "id": 32669,
+    "asset": "assets/pictograms/32669.png",
+    "keywords": [
+      "venir",
+      "llamar"
+    ],
+    "source": "https://arasaac.org/pictograms/es/32669",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Cocina": {
+    "id": 10752,
+    "asset": "assets/pictograms/10752.png",
+    "keywords": [
+      "cocina"
+    ],
+    "source": "https://arasaac.org/pictograms/es/10752",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Dar": {
+    "id": 28431,
+    "asset": "assets/pictograms/28431.png",
+    "keywords": [
+      "dar",
+      "ofrecer"
+    ],
+    "source": "https://arasaac.org/pictograms/es/28431",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Sopa": {
+    "id": 2573,
+    "asset": "assets/pictograms/2573.png",
+    "keywords": [
+      "sopa"
+    ],
+    "source": "https://arasaac.org/pictograms/es/2573",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Pan": {
+    "id": 2494,
+    "asset": "assets/pictograms/2494.png",
+    "keywords": [
+      "pan",
+      "barra de pan"
+    ],
+    "source": "https://arasaac.org/pictograms/es/2494",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "zumo": {
+    "id": 11461,
+    "asset": "assets/pictograms/11461.png",
+    "keywords": [
+      "zumo",
+      "jugo"
+    ],
+    "source": "https://arasaac.org/pictograms/es/11461",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Manzana": {
+    "id": 2462,
+    "asset": "assets/pictograms/2462.png",
+    "keywords": [
+      "manzana"
+    ],
+    "source": "https://arasaac.org/pictograms/es/2462",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Plátano": {
+    "id": 2530,
+    "asset": "assets/pictograms/2530.png",
+    "keywords": [
+      "plátano"
+    ],
+    "source": "https://arasaac.org/pictograms/es/2530",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Plato": {
+    "id": 16857,
+    "asset": "assets/pictograms/16857.png",
+    "keywords": [
+      "plato",
+      "plato hondo"
+    ],
+    "source": "https://arasaac.org/pictograms/es/16857",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Contento": {
+    "id": 35547,
+    "asset": "assets/pictograms/35547.png",
+    "keywords": [
+      "contento",
+      "contenta"
+    ],
+    "source": "https://arasaac.org/pictograms/es/35547",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Perro": {
+    "id": 7202,
+    "asset": "assets/pictograms/7202.png",
+    "keywords": [
+      "perro",
+      "can",
+      "perra"
+    ],
+    "source": "https://arasaac.org/pictograms/es/7202",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Gato": {
+    "id": 7114,
+    "asset": "assets/pictograms/7114.png",
+    "keywords": [
+      "gato",
+      "minino",
+      "gata",
+      "minina"
+    ],
+    "source": "https://arasaac.org/pictograms/es/7114",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Pájaro": {
+    "id": 2490,
+    "asset": "assets/pictograms/2490.png",
+    "keywords": [
+      "pájaro",
+      "pájara"
+    ],
+    "source": "https://arasaac.org/pictograms/es/2490",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Olla": {
+    "id": 9086,
+    "asset": "assets/pictograms/9086.png",
+    "keywords": [
+      "olla"
+    ],
+    "source": "https://arasaac.org/pictograms/es/9086",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Horno": {
+    "id": 10135,
+    "asset": "assets/pictograms/10135.png",
+    "keywords": [
+      "horno"
+    ],
+    "source": "https://arasaac.org/pictograms/es/10135",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Licuadora": {
+    "id": 17175,
+    "asset": "assets/pictograms/17175.png",
+    "keywords": [
+      "batidora",
+      "licuadora"
+    ],
+    "source": "https://arasaac.org/pictograms/es/17175",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Harina": {
+    "id": 8600,
+    "asset": "assets/pictograms/8600.png",
+    "keywords": [
+      "harina"
+    ],
+    "source": "https://arasaac.org/pictograms/es/8600",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Zanahoria": {
+    "id": 2619,
+    "asset": "assets/pictograms/2619.png",
+    "keywords": [
+      "zanahoria"
+    ],
+    "source": "https://arasaac.org/pictograms/es/2619",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Conejo": {
+    "id": 2351,
+    "asset": "assets/pictograms/2351.png",
+    "keywords": [
+      "conejo",
+      "coneja"
+    ],
+    "source": "https://arasaac.org/pictograms/es/2351",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Vaca": {
+    "id": 2609,
+    "asset": "assets/pictograms/2609.png",
+    "keywords": [
+      "vaca"
+    ],
+    "source": "https://arasaac.org/pictograms/es/2609",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Cerdo": {
+    "id": 24972,
+    "asset": "assets/pictograms/24972.png",
+    "keywords": [
+      "cerdo",
+      "tocino",
+      "cochino"
+    ],
+    "source": "https://arasaac.org/pictograms/es/24972",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "León": {
+    "id": 25187,
+    "asset": "assets/pictograms/25187.png",
+    "keywords": [
+      "león"
+    ],
+    "source": "https://arasaac.org/pictograms/es/25187",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Elefante": {
+    "id": 2372,
+    "asset": "assets/pictograms/2372.png",
+    "keywords": [
+      "elefante",
+      "elefanta"
+    ],
+    "source": "https://arasaac.org/pictograms/es/2372",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Mono": {
+    "id": 2477,
+    "asset": "assets/pictograms/2477.png",
+    "keywords": [
+      "mono",
+      "mona"
+    ],
+    "source": "https://arasaac.org/pictograms/es/2477",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Tortuga": {
+    "id": 2596,
+    "asset": "assets/pictograms/2596.png",
+    "keywords": [
+      "tortuga"
+    ],
+    "source": "https://arasaac.org/pictograms/es/2596",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
   }
 }

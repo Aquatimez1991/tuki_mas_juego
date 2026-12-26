@@ -292,7 +292,12 @@ class _AdultScreenState extends State<AdultScreen> {
                     '• Cualquier dibujo puede nadar: no hace falta que parezca un pez ni corregirlo.\n'
                     '• Los peces no enferman ni pasan hambre. Se cuidan por gusto, no por obligación.\n'
                     '• Se tocan, se llevan de un sitio a otro y acuden al dedo. Los adornos también se mueven.\n'
-                    '• Todo se guarda solo. Con ${Tank.capacity} peces, «Dibujar» trae uno para pintarlo otra vez.',
+                    '• Todo se guarda solo. Con ${Tank.capacity} peces, «Dibujar» trae uno para pintarlo otra vez.\n\n'
+                    'La mesa\n'
+                    '• Un animal pide en su globo. En «Cocina» se elige la comida, se echan los ingredientes y «Dar» se la sirve.\n'
+                    '• Los ingredientes se tocan. También vale repetir la palabra: «Sopa» otra vez echa el siguiente.\n'
+                    '• Si le da otra cosa, se la come igual y sigue pidiendo la suya. No está mal: es otra forma de probar.\n'
+                    '• «Ven» trae más animales, hasta tres. Esperan sin prisa.',
                   ),
                   title('Símbolos'),
                   const Text(

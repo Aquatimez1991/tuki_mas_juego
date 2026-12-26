@@ -19,6 +19,7 @@ class Word {
 abstract final class Words {
   // Mismas etiquetas, símbolos y colores que las plantillas de Tuki Tuki.
   static const _verb = Color(0xFFB0F2B6), _noun = Color(0xFFFFD1A9);
+  static const _description = Color(0xFFA9DDF9);
   static const more = Word('Más', 3220);
   static const stop = Word('Parar', 7196, _verb);
   static const go = Word('Ir', 8142, _verb);
@@ -28,6 +29,18 @@ abstract final class Words {
   static const draw = Word('Dibujar', 8088, _verb, ['Pintar']);
   static const eat = Word('Comer', 6456, _verb);
   static const put = Word('Poner', 6989, _verb);
+  static const come = Word('Ven', 32669, _verb);
+  static const kitchen = Word('Cocina', 10752, _noun, ['Cocinar']);
+  static const give = Word('Dar', 28431, _verb);
+  static const soup = Word('Sopa', 2573, _noun);
+  static const bread = Word('Pan', 2494, _noun);
+  static const juice = Word('Jugo', 11461, _noun, ['Zumo']);
+  static const water = Word('Agua', 32464, _noun);
+  static const carrot = Word('Zanahoria', 2619, _noun);
+  static const flour = Word('Harina', 8600, _noun);
+  static const apple = Word('Manzana', 2462, _noun);
+  static const banana = Word('Plátano', 2530, _noun, ['Banana']);
+  static const happy = Word('Contento', 35547, _description, ['Feliz']);
 
   /// «Mis palabras» mientras no se traiga el tablero del niño.
   static const basics = [
@@ -41,7 +54,7 @@ abstract final class Words {
     Word('Me gusta', 37826, _verb),
     Word('No me gusta', 37825, _verb),
     Word('Descansar', 16643, _verb),
-    Word('Agua', 32464, _noun),
+    water,
     Word('Baño', 2430, _noun),
   ];
 }

@@ -33,6 +33,7 @@ class _PlayScreenState extends State<PlayScreen>
       motion: widget.motion,
       random: widget.random,
       say: (picto) => widget.app.voice.say([picto]),
+      picto: widget.app.picto,
       tank: widget.app.tank,
       saveTank: widget.app.saveTank,
     ),
@@ -186,6 +187,8 @@ class _PlayScreenState extends State<PlayScreen>
     final landscape =
         MediaQuery.orientationOf(context) == Orientation.landscape;
     final narrow = !landscape && MediaQuery.sizeOf(context).width < 720;
+    // En un teléfono horizontal, el sitio es para los botones y la escena.
+    final gap = MediaQuery.sizeOf(context).height < 420 ? 8.0 : 12.0;
     // «Parar» es siempre la última: su sitio no cambia entre actividades.
     final words = LayoutBuilder(
       builder: (context, box) {
@@ -194,7 +197,7 @@ class _PlayScreenState extends State<PlayScreen>
         final low = landscape && box.maxHeight / all.length < 90;
         return Flex(
           direction: landscape ? Axis.vertical : Axis.horizontal,
-          spacing: low ? 8 : 12,
+          spacing: low ? gap / 2 : gap,
           children: [
             for (final word in all)
               Expanded(
@@ -212,21 +215,21 @@ class _PlayScreenState extends State<PlayScreen>
     return Scaffold(
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.all(12),
+          padding: EdgeInsets.all(gap),
           child: Column(
-            spacing: 12,
+            spacing: gap,
             children: [
               Expanded(
                 child: landscape
                     ? Row(
-                        spacing: 12,
+                        spacing: gap,
                         children: [
                           Expanded(child: _stage()),
                           SizedBox(width: 176, child: words),
                         ],
                       )
                     : Column(
-                        spacing: 12,
+                        spacing: gap,
                         children: [
                           Expanded(child: _stage()),
                           SizedBox(height: 168, child: words),
@@ -237,7 +240,7 @@ class _PlayScreenState extends State<PlayScreen>
                 color: AppTheme.bar,
                 borderRadius: BorderRadius.circular(16),
                 child: Padding(
-                  padding: const EdgeInsets.all(8),
+                  padding: EdgeInsets.all(gap - 4),
                   child: IntrinsicHeight(
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
