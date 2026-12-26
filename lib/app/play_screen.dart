@@ -121,6 +121,7 @@ class _PlayScreenState extends State<PlayScreen>
     Axis direction = Axis.vertical,
     bool compact = false,
     bool tight = false,
+    bool low = false,
   }) {
     final picto = widget.app.picto(word);
     return PictoButton(
@@ -131,6 +132,7 @@ class _PlayScreenState extends State<PlayScreen>
       direction: direction,
       compact: compact,
       tight: tight,
+      low: low,
       onTap: onTap ?? () => _ask(word),
     );
   }
@@ -213,11 +215,7 @@ class _PlayScreenState extends State<PlayScreen>
             for (final word in all)
               Expanded(
                 child: SizedBox.expand(
-                  child: _word(
-                    word,
-                    direction: low ? Axis.horizontal : Axis.vertical,
-                    tight: tight,
-                  ),
+                  child: _word(word, tight: tight, low: low),
                 ),
               ),
           ],

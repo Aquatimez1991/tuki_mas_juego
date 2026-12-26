@@ -345,7 +345,14 @@ class _AdultScreenState extends State<AdultScreen> {
                     '• Ningún paso es obligatorio. Si el agua o el cepillo le cuestan, puede ir directo a «Dormir»: se duermen igual.\n'
                     '• También vale tocar la bañera, la toalla, el cepillo o la puerta.\n'
                     '• Con los tres en la cama se hace de noche poco a poco y todo queda en calma. Es buen momento para «Terminé».\n'
-                    '• Las palabras salen con las fotos de su tablero, si las tiene. Con su toalla y su cepillo se parece más a su noche.',
+                    '• Las palabras salen con las fotos de su tablero, si las tiene. Con su toalla y su cepillo se parece más a su noche.\n\n'
+                    'El armario\n'
+                    '• Por la ventana se ve si hay sol, lluvia o nieve. «Poner» y «Quitar» visten al osito, e «Ir» lo saca a la calle.\n'
+                    '• Fuera dice cómo se siente. Con «Tengo frío» le llega algo que abriga y con «Tengo calor» se quita algo.\n'
+                    '• Ninguna ropa está mal: puede salir sin abrigo a la nieve o con abrigo al sol, y ver qué pasa.\n'
+                    '• Cada prenda se toca, en el armario o en el osito. Fuera, tocar el sol o la nube cambia el tiempo.\n'
+                    '• Al volver a casa contento es otro día, con otro tiempo.\n'
+                    '• Sirve para hablar de su cuerpo: «El osito tiene frío. ¿Y tú?».',
                   ),
                   title('Símbolos'),
                   const Text(

@@ -34,6 +34,9 @@ class PictoButton extends StatelessWidget {
 
   /// Muchas palabras en poco ancho: el borde deja su sitio al símbolo.
   final bool tight;
+
+  /// Poca altura: el símbolo va al lado y el nombre se encoge para caber.
+  final bool low;
   const PictoButton({
     super.key,
     required this.picto,
@@ -43,6 +46,7 @@ class PictoButton extends StatelessWidget {
     this.direction = Axis.vertical,
     this.compact = false,
     this.tight = false,
+    this.low = false,
   });
 
   @override
@@ -50,7 +54,7 @@ class PictoButton extends StatelessWidget {
     final name = _Name(
       label,
       oneLine: compact,
-      fitted: direction == Axis.vertical,
+      fitted: low || direction == Axis.vertical,
     );
     return Semantics(
       button: true,
@@ -70,9 +74,10 @@ class PictoButton extends StatelessWidget {
         child: InkWell(
           onTap: onTap,
           child: Padding(
-            padding: tight
-                ? const EdgeInsets.symmetric(horizontal: 3, vertical: 10)
-                : const EdgeInsets.all(10),
+            padding: EdgeInsets.symmetric(
+              horizontal: tight ? 3 : 10,
+              vertical: low ? 4 : 10,
+            ),
             child: compact
                 ? Column(
                     mainAxisAlignment: MainAxisAlignment.center,
@@ -82,16 +87,27 @@ class PictoButton extends StatelessWidget {
                       name,
                     ],
                   )
-                : direction == Axis.vertical
-                ? Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      Expanded(child: PictoImage(picto)),
-                      const SizedBox(height: 4),
-                      if (picto.opens != null)
-                        const Icon(Icons.folder_open_outlined, size: 20),
-                      name,
-                    ],
+                : direction == Axis.vertical && !low
+                ? LayoutBuilder(
+                    builder: (context, box) => Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Expanded(child: PictoImage(picto)),
+                        const SizedBox(height: 4),
+                        if (picto.opens != null)
+                          const Icon(Icons.folder_open_outlined, size: 20),
+                        // Con el texto muy grande, el símbolo no desaparece.
+                        ConstrainedBox(
+                          constraints: BoxConstraints(
+                            maxHeight: max(
+                              0,
+                              box.maxHeight - (picto.opens == null ? 36 : 56),
+                            ),
+                          ),
+                          child: name,
+                        ),
+                      ],
+                    ),
                   )
                 : Row(
                     mainAxisAlignment: MainAxisAlignment.center,
@@ -108,8 +124,8 @@ class PictoButton extends StatelessWidget {
   }
 }
 
-/// Nombre en una o dos líneas. En un botón vertical, que puede ser muy
-/// estrecho, las palabras no se parten: se encoge todo el nombre.
+/// Nombre en una o dos líneas. Donde el sitio es justo no se parten las
+/// palabras ni se corta nada: se encoge lo menos posible.
 class _Name extends StatelessWidget {
   static const _style = TextStyle(
     fontSize: 18,
@@ -146,28 +162,37 @@ class _Name extends StatelessWidget {
   Widget build(BuildContext context) {
     final words = label.trim().split(RegExp(r'\s+'));
     if (oneLine || words.length == 1) return _shrunk(label);
-    final text = Text(
-      label,
-      textAlign: TextAlign.center,
-      maxLines: 2,
-      overflow: TextOverflow.ellipsis,
-      style: _style,
-    );
-    if (!fitted) return text;
+    if (!fitted) {
+      return Text(
+        label,
+        textAlign: TextAlign.center,
+        maxLines: 2,
+        overflow: TextOverflow.ellipsis,
+        style: _style,
+      );
+    }
     return LayoutBuilder(
       builder: (context, box) {
-        final style = DefaultTextStyle.of(context).style.merge(_style);
-        final fits = words.every((word) {
+        /// Cuánto hay que encoger [text] para que quepa.
+        double scale(String text) {
           final painter = TextPainter(
-            text: TextSpan(text: word, style: style),
+            text: TextSpan(
+              text: text,
+              style: DefaultTextStyle.of(context).style.merge(_style),
+            ),
             textDirection: Directionality.of(context),
             textScaler: MediaQuery.textScalerOf(context),
           )..layout();
-          final width = painter.width;
+          final size = painter.size;
           painter.dispose();
-          return width <= box.maxWidth;
-        });
-        return fits ? text : _shrunk(_halved(words));
+          return min(
+            1,
+            min(box.maxWidth / size.width, box.maxHeight / size.height),
+          );
+        }
+
+        final halved = _halved(words);
+        return _shrunk(scale(label) >= scale(halved) ? label : halved);
       },
     );
   }

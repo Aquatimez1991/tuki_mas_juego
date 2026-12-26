@@ -1,7 +1,7 @@
 name: tuki_mas_juegos
 description: "Tuki Más Juegos: juegos para crear y cuidar, con los pictogramas de Tuki Tuki."
 publish_to: 'none'
-version: 0.5.0+6
+version: 0.6.0+7
 
 environment:
   sdk: ^3.10.0

@@ -209,33 +209,6 @@ class _SignsPainter extends CustomPainter {
       wet > 0 && old.clock != clock;
 }
 
-/// Gota con la punta hacia arriba.
-void paintDrop(Canvas canvas, Offset center, double tall) {
-  final shape = Path()
-    ..moveTo(center.dx, center.dy - tall * .62)
-    ..quadraticBezierTo(
-      center.dx + tall * .62,
-      center.dy + tall * .42,
-      center.dx,
-      center.dy + tall * .5,
-    )
-    ..quadraticBezierTo(
-      center.dx - tall * .62,
-      center.dy + tall * .42,
-      center.dx,
-      center.dy - tall * .62,
-    )
-    ..close();
-  canvas
-    ..drawPath(shape, flat(0xFF8FD0EA))
-    ..drawPath(
-      shape,
-      flat(0xFF2F7FA3)
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = max(1, tall * .1),
-    );
-}
-
 /// Brillo de cuatro puntas.
 void paintSparkle(Canvas canvas, Offset center, double radius) {
   final shape = Path()..moveTo(center.dx, center.dy - radius);

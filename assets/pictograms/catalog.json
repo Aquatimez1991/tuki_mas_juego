@@ -785,5 +785,155 @@
     "source": "https://arasaac.org/pictograms/es/4936",
     "license": "CC BY-NC-SA",
     "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Camiseta": {
+    "id": 2309,
+    "asset": "assets/pictograms/2309.png",
+    "keywords": [
+      "camiseta",
+      "remera"
+    ],
+    "source": "https://arasaac.org/pictograms/es/2309",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Pantalón": {
+    "id": 2565,
+    "asset": "assets/pictograms/2565.png",
+    "keywords": [
+      "pantalón"
+    ],
+    "source": "https://arasaac.org/pictograms/es/2565",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Abrigo": {
+    "id": 8122,
+    "asset": "assets/pictograms/8122.png",
+    "keywords": [
+      "abrigo"
+    ],
+    "source": "https://arasaac.org/pictograms/es/8122",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Bufanda": {
+    "id": 2290,
+    "asset": "assets/pictograms/2290.png",
+    "keywords": [
+      "bufanda"
+    ],
+    "source": "https://arasaac.org/pictograms/es/2290",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Gorro": {
+    "id": 2412,
+    "asset": "assets/pictograms/2412.png",
+    "keywords": [
+      "gorro"
+    ],
+    "source": "https://arasaac.org/pictograms/es/2412",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Gafas de sol": {
+    "id": 3330,
+    "asset": "assets/pictograms/3330.png",
+    "keywords": [
+      "gafas de sol",
+      "lentes de sol",
+      "anteojos de sol"
+    ],
+    "source": "https://arasaac.org/pictograms/es/3330",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Botas": {
+    "id": 2287,
+    "asset": "assets/pictograms/2287.png",
+    "keywords": [
+      "botas"
+    ],
+    "source": "https://arasaac.org/pictograms/es/2287",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Paraguas": {
+    "id": 2500,
+    "asset": "assets/pictograms/2500.png",
+    "keywords": [
+      "paraguas"
+    ],
+    "source": "https://arasaac.org/pictograms/es/2500",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Paraguas cerrado": {
+    "id": 37456,
+    "asset": "assets/pictograms/37456.png",
+    "keywords": [
+      "paraguas"
+    ],
+    "source": "https://arasaac.org/pictograms/es/37456",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Quitar": {
+    "id": 11751,
+    "asset": "assets/pictograms/11751.png",
+    "keywords": [
+      "quitar",
+      "sacar",
+      "extraer"
+    ],
+    "source": "https://arasaac.org/pictograms/es/11751",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Tengo frío": {
+    "id": 35583,
+    "asset": "assets/pictograms/35583.png",
+    "keywords": [
+      "tener frío",
+      "hacer frío"
+    ],
+    "source": "https://arasaac.org/pictograms/es/35583",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Tengo calor": {
+    "id": 35561,
+    "asset": "assets/pictograms/35561.png",
+    "keywords": [
+      "calor"
+    ],
+    "source": "https://arasaac.org/pictograms/es/35561",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Lluvia": {
+    "id": 7148,
+    "asset": "assets/pictograms/7148.png",
+    "keywords": [
+      "llover",
+      "lluvia",
+      "estar lloviendo"
+    ],
+    "source": "https://arasaac.org/pictograms/es/7148",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Nieve": {
+    "id": 7172,
+    "asset": "assets/pictograms/7172.png",
+    "keywords": [
+      "nevar",
+      "nieve",
+      "estar nevando"
+    ],
+    "source": "https://arasaac.org/pictograms/es/7172",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
   }
 }

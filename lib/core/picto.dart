@@ -68,6 +68,34 @@ abstract final class Words {
     'Despertar',
     'Levantarse',
   ]);
+  static const take = Word('Quitar', 11751, _verb, ['Quitarse', 'Sacar']);
+  static const cold = Word('Tengo frío', 35583, Colors.white, ['Frío']);
+  static const hot = Word('Tengo calor', 35561, Colors.white, ['Calor']);
+  static const shirt = Word('Camiseta', 2309, _noun, [
+    'Polo',
+    'Polera',
+    'Playera',
+    'Remera',
+  ]);
+  static const trousers = Word('Pantalón', 2565, _noun, ['Pantalones']);
+  static const coat = Word('Abrigo', 8122, _noun, [
+    'Chaqueta',
+    'Casaca',
+    'Campera',
+    'Chamarra',
+  ]);
+  static const scarf = Word('Bufanda', 2290, _noun, ['Chalina']);
+  static const hat = Word('Gorro', 2412, _noun, ['Chullo']);
+  static const glasses = Word('Gafas de sol', 3330, _noun, [
+    'Lentes de sol',
+    'Gafas',
+    'Lentes',
+  ]);
+  static const boots = Word('Botas', 2287, _noun);
+  static const umbrella = Word('Paraguas', 2500, _noun);
+  static const sun = Word('Sol', 7252, _noun);
+  static const rain = Word('Lluvia', 7148, _noun, ['Llueve']);
+  static const snow = Word('Nieve', 7172, _noun);
   static const happy = Word('Contento', 35547, _description, ['Feliz']);
 
   /// «Mis palabras» mientras no se traiga el tablero del niño.

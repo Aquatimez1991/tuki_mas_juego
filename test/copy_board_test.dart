@@ -10,6 +10,7 @@ import 'package:tuki_mas_juegos/core/picto.dart';
 import 'package:tuki_mas_juegos/core/settings.dart';
 import 'package:tuki_mas_juegos/core/tuki_copy.dart';
 import 'package:tuki_mas_juegos/core/voice.dart';
+import 'package:tuki_mas_juegos/games/el_armario/wardrobe.dart';
 import 'fakes.dart';
 
 /// Creada por BackupService de Tuki Tuki, no por esta aplicación.
@@ -199,6 +200,11 @@ void main() {
       Words.teeth,
       Words.sleep,
       Words.wake,
+      Words.take,
+      Words.cold,
+      Words.hot,
+      for (final garment in Garment.values) garment.word,
+      for (final weather in Weather.values) weather.word,
       for (final crop in Crop.values) crop.word,
       ...Words.basics,
       const Word('Mis palabras', 6517),

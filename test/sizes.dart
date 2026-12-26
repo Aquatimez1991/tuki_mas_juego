@@ -1,8 +1,16 @@
+import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tuki_mas_juegos/app/picto_button.dart';
+import 'package:tuki_mas_juegos/games/cells.dart';
 import 'package:tuki_mas_juegos/games/games.dart';
 import 'screens.dart';
+
+/// Todo lo que hay en el armario, puesto.
+const _dressed = [
+  'Poner', 'Poner', 'Poner', 'Poner', //
+  'Poner', 'Poner', 'Poner', 'Poner', //
+];
 
 /// Todos los juegos caben en cada pantalla: nombre, tamaño y aumento del texto.
 /// Va repartido en varios archivos para que se pruebe a la vez.
@@ -25,7 +33,8 @@ void testSizes(List<(String, Size, double)> screens) {
       expect(tiles.every((r) => r.intersect(Offset.zero & size) == r), isTrue);
       // La hoja, la pecera y los adornos; la mesa, la cocina y la tabla; el
       // huerto vacío, recién sembrado y crecido; el autobús vacío, lleno y a
-      // medias; el baño, después de lavarse, el dormitorio y la noche.
+      // medias; el baño, después de lavarse, el dormitorio y la noche; el armario
+      // lleno y vacío, y la calle con globo, sin y con paraguas.
       for (final (game, steps) in const [
         ('Mi pecera', <String>[]),
         ('Mi pecera', ['Ir']),
@@ -43,6 +52,10 @@ void testSizes(List<(String, Size, double)> screens) {
         ('A dormir', ['Ducharse', 'Toalla', 'Dientes']),
         ('A dormir', ['Dormir']),
         ('A dormir', ['Dormir', 'Toalla', 'Dormir', 'Toalla', 'Dormir']),
+        ('El armario', <String>[]),
+        ('El armario', [..._dressed]),
+        ('El armario', ['Ir']),
+        ('El armario', [..._dressed, 'Ir']),
       ]) {
         await tester.tap(tile(game));
         await tester.pumpAndSettle();
@@ -70,6 +83,29 @@ void testSizes(List<(String, Size, double)> screens) {
             reason: (button.widget as PictoButton).label,
           );
         }
+        // Nada tapa lo que se puede tocar: responde casi todo su sitio. Lo que
+        // va en varios trozos, como la toalla, cuenta por el que más responde.
+        final reach = <String, int>{};
+        final spots = find.byType(Touchable);
+        for (var i = 0; i < spots.evaluate().length; i++) {
+          final spot = spots.at(i);
+          var free = 0;
+          for (final place in const [
+            Alignment.center,
+            Alignment(-.5, -.5),
+            Alignment(.5, -.5),
+            Alignment(-.5, .5),
+            Alignment(.5, .5),
+          ]) {
+            free += spot.hitTestable(at: place).evaluate().length;
+          }
+          final label = tester.widget<Touchable>(spot).label;
+          reach[label] = max(reach[label] ?? 0, free);
+        }
+        reach.forEach(
+          (label, free) =>
+              expect(free, greaterThanOrEqualTo(3), reason: '$game: $label'),
+        );
         await tester.tap(word('Terminé'));
         await tester.pumpAndSettle();
       }

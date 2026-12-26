@@ -227,3 +227,30 @@ class _BackdropPainter extends CustomPainter {
 }
 
 Paint flat(int color) => Paint()..color = Color(color);
+
+/// Gota con la punta hacia arriba.
+void paintDrop(Canvas canvas, Offset center, double tall) {
+  final shape = Path()
+    ..moveTo(center.dx, center.dy - tall * .62)
+    ..quadraticBezierTo(
+      center.dx + tall * .62,
+      center.dy + tall * .42,
+      center.dx,
+      center.dy + tall * .5,
+    )
+    ..quadraticBezierTo(
+      center.dx - tall * .62,
+      center.dy + tall * .42,
+      center.dx,
+      center.dy - tall * .62,
+    )
+    ..close();
+  canvas
+    ..drawPath(shape, flat(0xFF8FD0EA))
+    ..drawPath(
+      shape,
+      flat(0xFF2F7FA3)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = max(1, tall * .1),
+    );
+}

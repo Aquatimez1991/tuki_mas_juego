@@ -132,4 +132,50 @@ void main() {
     expect(tester.getBottomRight(word('Parar')), corner);
     expect(scene('duerme'), findsNothing);
   });
+
+  testWidgets('vestirse, salir, tener frío y volver en El armario', (
+    tester,
+  ) async {
+    await open(tester);
+    await tester.tap(tile('El armario'));
+    await tester.pumpAndSettle();
+    Finder scene(String text) => find.bySemanticsLabel(RegExp(text));
+    expect(scene('^En casa\\. .* Osito sin ropa\$'), findsOneWidget);
+    // Con la palabra o tocando la prenda.
+    await tester.tap(word('Poner'));
+    await tester.pumpAndSettle();
+    await tester.tap(scene('^Poner Gorro\$'));
+    await tester.pumpAndSettle();
+    expect(scene('Osito con camiseta y gorro\$'), findsOneWidget);
+    expect(speech.spoken, ['El armario', 'Poner', 'Camiseta', 'Gorro']);
+    // La prenda también se quita tocándola en el osito.
+    final bear = tester.getRect(scene('^Osito\$'));
+    await tester.tapAt(
+      bear.topLeft + Offset(bear.width * .5, bear.height * .45),
+    );
+    await tester.pumpAndSettle();
+    expect(scene('Osito con gorro\$'), findsOneWidget);
+    // Por la ventana se sale.
+    await tester.tap(scene('^Salir: '));
+    await tester.pumpAndSettle();
+    expect(word('Poner'), findsNothing);
+    // Hasta que nieve: sin abrigo, tiene frío.
+    while (scene('^En la calle, con nieve').evaluate().isEmpty) {
+      await tester.tap(scene('^Cambiar el tiempo'));
+      await tester.pumpAndSettle();
+    }
+    expect(scene('Está con frío\$'), findsOneWidget);
+    await tester.tap(word('Tengo frío'));
+    await tester.pumpAndSettle();
+    expect(speech.spoken.skip(speech.spoken.length - 2), [
+      'Tengo frío',
+      'Abrigo',
+    ]);
+    expect(scene('con abrigo y gorro\\. Está contento\$'), findsOneWidget);
+    // Por la casa se vuelve, y ya es otro día.
+    await tester.tap(scene('^Casa\$').first);
+    await tester.pumpAndSettle();
+    expect(scene('^En casa\\. Por la ventana, (sol|lluvia)'), findsOneWidget);
+    expect(word('Poner'), findsOneWidget);
+  });
 }

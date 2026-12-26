@@ -7,8 +7,8 @@ las otras.
 
 Tuki Juegos tiene juegos cortos para practicar palabras. Aquí van los que
 cuentan algo más largo: pintar un pez y cuidarlo, cocinar y dar de comer,
-sembrar y cosechar, llevar a cada uno a su sitio, bañarse y acostarse. Son
-pocos, para que la portada no se llene.
+sembrar y cosechar, llevar a cada uno a su sitio, bañarse y acostarse, y vestirse
+según el tiempo. Son pocos, para que la portada no se llene.
 
 ## «Mi pecera»
 
@@ -131,6 +131,31 @@ La rutina de la noche: cada animal llega lleno de barro y acaba en su cama.
   Dónde tienen el ojo y la boca está en `Face` (`a_dormir/sleeper.dart`).
 - No guarda nada.
 
+## «El armario»
+
+Un osito de peluche, su ropa y el tiempo que hace. Sirve para decir cómo está el
+cuerpo, y para ver que decirlo tiene respuesta.
+
+| Dónde | Palabras | Qué pasa |
+| --- | --- | --- |
+| Casa | Poner · Quitar · Ir · Parar | Se viste con lo del armario y sale a la calle |
+| Calle | Tengo frío · Tengo calor · Casa · Parar | Le llega algo que abriga, se quita algo o vuelve |
+
+- Por la ventana se ve si hay sol, lluvia o nieve. «Poner» ofrece antes lo que
+  va con ese tiempo, pero se puede poner todo.
+- El frío y el calor se notan fuera, no en casa. Las reglas son pocas: con sol,
+  el abrigo, el gorro o la bufanda dan calor; con nieve hace falta el abrigo; y
+  con lluvia, el abrigo o el paraguas.
+- Ninguna ropa está mal. El osito cuenta cómo se siente en un globo, con el
+  símbolo del tablero del niño, y se puede volver, cambiarse o quedarse así.
+- Si estuvo a gusto, al volver a casa es otro día. Si no, el tiempo es el mismo:
+  da ocasión de ponerse lo que faltaba.
+- También se juega tocando: cada prenda, en el armario o puesta; la ventana para
+  salir, la casa para volver y el cielo para cambiar el tiempo.
+- La ropa puesta es el mismo pictograma que cuelga en el armario. Dónde queda
+  cada una está en `fitOf` (`el_armario/bear.dart`); el osito es propio.
+- No guarda nada.
+
 ## Reglas para todos los juegos
 
 - Sin tiempo límite, puntos, errores ni castigos.
@@ -186,4 +211,4 @@ flutter build apk --release
 Pictogramas de Sergio Palao, propiedad del Gobierno de Aragón, difundidos por
 [ARASAAC](https://arasaac.org) con licencia Creative Commons BY-NC-SA: no se
 permite el uso comercial. Detalle en `assets/pictograms/CREDITOS.md`. Los peces,
-los adornos, el autobús, las camas, los fondos y el icono son propios.
+los adornos, el autobús, las camas, el osito, los fondos y el icono son propios.
