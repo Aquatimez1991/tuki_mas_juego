@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'board.dart';
+import 'garden.dart';
 import 'picto.dart';
 import 'settings.dart';
 import 'tank.dart';
@@ -25,6 +26,9 @@ class AppState extends ChangeNotifier {
   Tank _tank = Tank();
   Tank get tank => _tank;
   File get _tankFile => File('${directory.path}/pecera.json');
+  Garden _garden = Garden();
+  Garden get garden => _garden;
+  File get _gardenFile => File('${directory.path}/huerto.json');
   Future<void> _writing = Future.value();
 
   Future<void> load() async {
@@ -35,21 +39,29 @@ class AppState extends ChangeNotifier {
     } catch (_) {
       // Primer uso o archivo ilegible: valen los valores iniciales.
     }
-    try {
-      _tank = Tank.fromJson(jsonDecode(await _tankFile.readAsString()) as Map);
-    } on PathNotFoundException {
-      // Todavía no hay pecera.
-    } catch (_) {
-      // No se entiende: se aparta en vez de escribir encima de sus peces.
-      try {
-        await _tankFile.rename('${directory.path}/pecera_apartada.json');
-      } on FileSystemException {
-        // Tampoco se puede mover.
-      }
-    }
+    _tank = await _read(_tankFile, Tank.fromJson) ?? Tank();
+    _garden = await _read(_gardenFile, Garden.fromJson) ?? Garden();
     _board = await _boards.load();
     await _configureVoice();
     notifyListeners();
+  }
+
+  /// Lo que hizo el niño, o nulo si todavía no hay nada.
+  static Future<T?> _read<T>(File file, T Function(Map) decode) async {
+    try {
+      return decode(jsonDecode(await file.readAsString()) as Map);
+    } on PathNotFoundException {
+      return null;
+    } catch (_) {
+      // No se entiende: se aparta en vez de escribir encima.
+      try {
+        final name = file.path.replaceFirst(RegExp(r'\.json$'), '');
+        await file.rename('${name}_apartada.json');
+      } on FileSystemException {
+        // Tampoco se puede mover.
+      }
+      return null;
+    }
   }
 
   Future<void> _configureVoice() =>
@@ -72,14 +84,24 @@ class AppState extends ChangeNotifier {
   }
 
   /// De una en una, para que la última sea la que queda.
-  Future<void> saveTank() => _writing = _writing
-      .then((_) => _write(_tankFile, tank.toJson()))
-      // Sin espacio, el juego sigue; se volverá a guardar con lo siguiente.
-      .catchError((Object _) {});
+  Future<void> _save(File file, Map<String, dynamic> Function() json) =>
+      _writing = _writing
+          .then((_) => _write(file, json()))
+          // Sin espacio, el juego sigue; se volverá a guardar con lo siguiente.
+          .catchError((Object _) {});
+
+  Future<void> saveTank() => _save(_tankFile, () => tank.toJson());
+  Future<void> saveGarden() => _save(_gardenFile, () => garden.toJson());
 
   Future<void> emptyTank() async {
     _tank = Tank();
     await saveTank();
+    notifyListeners();
+  }
+
+  Future<void> emptyGarden() async {
+    _garden = Garden();
+    await saveGarden();
     notifyListeners();
   }
 

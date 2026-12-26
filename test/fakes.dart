@@ -49,7 +49,9 @@ class MemoryApp extends AppState {
     notifyListeners();
   }
 
-  int tankSaves = 0;
+  int tankSaves = 0, gardenSaves = 0;
   @override
   Future<void> saveTank() async => tankSaves++;
+  @override
+  Future<void> saveGarden() async => gardenSaves++;
 }

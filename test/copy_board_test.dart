@@ -5,6 +5,7 @@ import 'package:archive/archive.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tuki_mas_juegos/core/app_state.dart';
+import 'package:tuki_mas_juegos/core/garden.dart';
 import 'package:tuki_mas_juegos/core/picto.dart';
 import 'package:tuki_mas_juegos/core/settings.dart';
 import 'package:tuki_mas_juegos/core/tuki_copy.dart';
@@ -181,6 +182,12 @@ void main() {
       Words.draw,
       Words.eat,
       Words.put,
+      Words.sow,
+      Words.irrigate,
+      Words.wait,
+      Words.harvest,
+      Words.basket,
+      for (final crop in Crop.values) crop.word,
       ...Words.basics,
       const Word('Mis palabras', 6517),
     ]) {
@@ -191,5 +198,12 @@ void main() {
         reason: word.text,
       );
     }
+    // Todo lo que se reparte con la aplicación tiene su procedencia.
+    final files = [
+      for (final file in Directory('assets/pictograms').listSync())
+        if (RegExp(r'(\d+)\.png$').firstMatch(file.path) case final match?)
+          int.parse(match[1]!),
+    ];
+    expect(files, unorderedEquals(ids));
   });
 }

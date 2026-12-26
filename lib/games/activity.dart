@@ -1,5 +1,6 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
+import '../core/garden.dart';
 import '../core/picto.dart';
 import '../core/settings.dart';
 import '../core/tank.dart';
@@ -15,18 +16,22 @@ class ActivitySetup {
   /// La palabra como la conoce el niño.
   final Picto Function(Word) picto;
 
-  /// Pecera del niño y cómo guardarla.
+  /// Pecera y huerto del niño, y cómo guardarlos.
   final Tank tank;
-  final VoidCallback saveTank;
+  final Garden garden;
+  final VoidCallback saveTank, saveGarden;
   ActivitySetup({
     this.motion = Motion.normal,
     Random? random,
     this.say = _ignore,
     this.picto = Picto.bundled,
     Tank? tank,
+    Garden? garden,
     this.saveTank = _nothing,
+    this.saveGarden = _nothing,
   }) : random = random ?? Random(),
-       tank = tank ?? Tank();
+       tank = tank ?? Tank(),
+       garden = garden ?? Garden();
 
   static void _ignore(Picto _) {}
   static void _nothing() {}

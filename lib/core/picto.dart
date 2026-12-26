@@ -40,6 +40,17 @@ abstract final class Words {
   static const flour = Word('Harina', 8600, _noun);
   static const apple = Word('Manzana', 2462, _noun);
   static const banana = Word('Plátano', 2530, _noun, ['Banana']);
+  static const sow = Word('Sembrar', 7245, _verb, ['Plantar']);
+  static const irrigate = Word('Regar', 2816, _verb);
+  static const wait = Word('Esperar', 36914, _verb, ['Espera']);
+  static const harvest = Word('Cosechar', 39444, _verb, [
+    'Recoger',
+    'Recolectar',
+  ]);
+  static const tomato = Word('Tomate', 2594, _noun, ['Jitomate']);
+  static const strawberry = Word('Fresa', 2400, _noun, ['Frutilla']);
+  static const corn = Word('Maíz', 7150, _noun, ['Choclo', 'Elote']);
+  static const basket = Word('Cesta', 3012, _noun, ['Canasta']);
   static const happy = Word('Contento', 35547, _description, ['Feliz']);
 
   /// «Mis palabras» mientras no se traiga el tablero del niño.

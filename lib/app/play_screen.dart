@@ -35,7 +35,9 @@ class _PlayScreenState extends State<PlayScreen>
       say: (picto) => widget.app.voice.say([picto]),
       picto: widget.app.picto,
       tank: widget.app.tank,
+      garden: widget.app.garden,
       saveTank: widget.app.saveTank,
+      saveGarden: widget.app.saveGarden,
     ),
   );
   late final Ticker _ticker;
@@ -112,6 +114,7 @@ class _PlayScreenState extends State<PlayScreen>
     VoidCallback? onTap,
     Axis direction = Axis.vertical,
     bool compact = false,
+    bool tight = false,
   }) {
     final picto = widget.app.picto(word);
     return PictoButton(
@@ -121,6 +124,7 @@ class _PlayScreenState extends State<PlayScreen>
       suggested: _suggested == word,
       direction: direction,
       compact: compact,
+      tight: tight,
       onTap: onTap ?? () => _ask(word),
     );
   }
@@ -195,9 +199,10 @@ class _PlayScreenState extends State<PlayScreen>
         final all = [..._scene.words, Words.stop];
         // Con poca altura, el símbolo va al lado de la palabra: siempre se ve.
         final low = landscape && box.maxHeight / all.length < 90;
+        final tight = !landscape && box.maxWidth / all.length < 90;
         return Flex(
           direction: landscape ? Axis.vertical : Axis.horizontal,
-          spacing: low ? gap / 2 : gap,
+          spacing: low || tight ? gap / 2 : gap,
           children: [
             for (final word in all)
               Expanded(
@@ -205,6 +210,7 @@ class _PlayScreenState extends State<PlayScreen>
                   child: _word(
                     word,
                     direction: low ? Axis.horizontal : Axis.vertical,
+                    tight: tight,
                   ),
                 ),
               ),

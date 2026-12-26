@@ -6,8 +6,8 @@ símbolos, fotos y voces, pero son aplicaciones separadas y ninguna necesita a
 las otras.
 
 Tuki Juegos tiene juegos cortos para practicar palabras. Aquí van los que
-cuentan algo más largo: pintar un pez y cuidarlo, cocinar y dar de comer. Son
-pocos, para que la portada no se llene.
+cuentan algo más largo: pintar un pez y cuidarlo, cocinar y dar de comer,
+sembrar y cosechar. Son pocos, para que la portada no se llene.
 
 ## «Mi pecera»
 
@@ -53,7 +53,34 @@ va y llega otro.
   da por hecho. En la cocina vuelve a la mesa, y lo que se cocinaba espera.
 - Vienen diez animales antes de repetir. La comida nunca es un animal: son los
   invitados.
+- Si ha cosechado la zanahoria, la manzana o el plátano en «El huerto», el
+  ingrediente sale en su cesta. Si no, también está: nunca hace falta.
 - No guarda nada: cada vez empieza con alguien nuevo en la mesa.
+
+## «El huerto»
+
+Tres trozos de tierra y una cesta que siguen ahí al volver.
+
+| Palabra | Qué pasa |
+| --- | --- |
+| Sembrar | Cae una semilla en la primera tierra libre y su cartel dice qué será |
+| Regar | La regadera moja lo que tiene sed |
+| Esperar | Pasa un día: el sol se pone, vuelve a salir y lo regado crece |
+| Cosechar | Lo primero que esté listo vuela a la cesta y se nombra |
+| Parar | Todo quieto, también el sol |
+
+- De semilla a cosecha son dos días regados. «Ayuda» señala la palabra que
+  sigue.
+- Una planta con sed lo dice con una gota en su globo. Nada se seca, encoge ni
+  se estropea, y las palabras que no vienen al caso no cambian nada.
+- «Esperar» dura unos seis segundos y el sol enseña cuánto falta. Pedirlo otra
+  vez no se lo salta; otra palabra sí lo da por hecho.
+- También se juega tocando: la tierra, cada planta y el sol hacen lo que les
+  toca. Tocar dos veces no hace dos cosas.
+- Hay seis plantas y nunca dos iguales a la vez. Se dibujan siempre con los
+  símbolos incluidos; el cartel y la cesta usan los del tablero del niño.
+- La cesta no se gasta al cocinar. Se guarda en `huerto.json`, solo en el
+  dispositivo. El adulto puede vaciar el huerto.
 
 ## Reglas para todos los juegos
 
@@ -83,6 +110,11 @@ Es una clase que hereda de `Activity` (`lib/games/activity.dart`): qué palabras
 usa, qué cambia con cada una, cómo se detiene y cómo se dibuja. Se registra en
 `lib/games/games.dart` y las pruebas generales se le aplican solas. La
 pantalla, la voz y los apoyos son comunes.
+
+Si la escena se hace con pictogramas que se mueven por pasos, como «La mesa» y
+«El huerto», `ScriptedActivity` (`lib/games/script.dart`) ya resuelve cómo se
+encadenan los pasos, se detienen y siguen, y `lib/games/parts.dart` tiene las
+piezas: globos, cesta y decorados.
 
 ## Código que viene de Tuki Juegos
 

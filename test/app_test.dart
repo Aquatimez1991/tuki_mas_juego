@@ -148,6 +148,11 @@ void main() {
       await tester.pumpAndSettle();
       expect(tester.getBottomRight(word('Parar')), corner, reason: next);
     }
+    await tester.tap(word('Terminé'));
+    await tester.pumpAndSettle();
+    await tester.tap(tile('El huerto'));
+    await tester.pumpAndSettle();
+    expect(tester.getBottomRight(word('Parar')), corner);
   });
 
   for (final (name, size, text) in [
@@ -168,7 +173,8 @@ void main() {
       }
 
       await check();
-      // La hoja, la pecera y los adornos; la mesa, la cocina y la tabla.
+      // La hoja, la pecera y los adornos; la mesa, la cocina y la tabla; el
+      // huerto vacío, recién sembrado y crecido.
       for (final (game, steps) in const [
         ('Mi pecera', <String>[]),
         ('Mi pecera', ['Ir']),
@@ -176,6 +182,9 @@ void main() {
         ('La mesa', ['Ven', 'Ven']),
         ('La mesa', ['Cocina', 'Pan']),
         ('La mesa', ['Cocina', 'Jugo', 'Jugo', 'Jugo']),
+        ('El huerto', <String>[]),
+        ('El huerto', ['Sembrar', 'Sembrar', 'Sembrar']),
+        ('El huerto', ['Regar', 'Esperar', 'Regar', 'Esperar', 'Cosechar']),
       ]) {
         await tester.tap(tile(game));
         await tester.pumpAndSettle();
@@ -239,6 +248,7 @@ void main() {
     await press.up();
     await tester.pumpAndSettle();
     expect(find.byType(AdultScreen), findsOneWidget);
+    expect(find.text('Vaciar el huerto'), findsNothing);
     await tester.tap(find.text('Lento'));
     await tester.pumpAndSettle();
     expect(app.settings.motion, Motion.soft);

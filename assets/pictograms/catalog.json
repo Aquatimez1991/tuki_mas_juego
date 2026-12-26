@@ -484,5 +484,142 @@
     "source": "https://arasaac.org/pictograms/es/2596",
     "license": "CC BY-NC-SA",
     "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Sembrar": {
+    "id": 7245,
+    "asset": "assets/pictograms/7245.png",
+    "keywords": [
+      "sembrar",
+      "siembra"
+    ],
+    "source": "https://arasaac.org/pictograms/es/7245",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Regar": {
+    "id": 2816,
+    "asset": "assets/pictograms/2816.png",
+    "keywords": [
+      "regar"
+    ],
+    "source": "https://arasaac.org/pictograms/es/2816",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Esperar": {
+    "id": 36914,
+    "asset": "assets/pictograms/36914.png",
+    "keywords": [
+      "esperar"
+    ],
+    "source": "https://arasaac.org/pictograms/es/36914",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Cosechar": {
+    "id": 39444,
+    "asset": "assets/pictograms/39444.png",
+    "keywords": [
+      "recolectar"
+    ],
+    "source": "https://arasaac.org/pictograms/es/39444",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Tomate": {
+    "id": 2594,
+    "asset": "assets/pictograms/2594.png",
+    "keywords": [
+      "tomate"
+    ],
+    "source": "https://arasaac.org/pictograms/es/2594",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Fresa": {
+    "id": 2400,
+    "asset": "assets/pictograms/2400.png",
+    "keywords": [
+      "fresa",
+      "frutilla"
+    ],
+    "source": "https://arasaac.org/pictograms/es/2400",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Maíz": {
+    "id": 7150,
+    "asset": "assets/pictograms/7150.png",
+    "keywords": [
+      "mazorca de maíz",
+      "panocha",
+      "choclo"
+    ],
+    "source": "https://arasaac.org/pictograms/es/7150",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Planta": {
+    "id": 3143,
+    "asset": "assets/pictograms/3143.png",
+    "keywords": [
+      "planta"
+    ],
+    "source": "https://arasaac.org/pictograms/es/3143",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Planta de maíz": {
+    "id": 36287,
+    "asset": "assets/pictograms/36287.png",
+    "keywords": [
+      "maíz",
+      "choclo"
+    ],
+    "source": "https://arasaac.org/pictograms/es/36287",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Regadera": {
+    "id": 2817,
+    "asset": "assets/pictograms/2817.png",
+    "keywords": [
+      "regadera"
+    ],
+    "source": "https://arasaac.org/pictograms/es/2817",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Cesta": {
+    "id": 3012,
+    "asset": "assets/pictograms/3012.png",
+    "keywords": [
+      "cesta"
+    ],
+    "source": "https://arasaac.org/pictograms/es/3012",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Sol": {
+    "id": 7252,
+    "asset": "assets/pictograms/7252.png",
+    "keywords": [
+      "Sol",
+      "estar soleado"
+    ],
+    "source": "https://arasaac.org/pictograms/es/7252",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Gota": {
+    "id": 8592,
+    "asset": "assets/pictograms/8592.png",
+    "keywords": [
+      "gota de agua",
+      "gota"
+    ],
+    "source": "https://arasaac.org/pictograms/es/8592",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
   }
 }

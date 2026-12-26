@@ -30,6 +30,9 @@ class PictoButton extends StatelessWidget {
 
   /// Sitio estrecho: nombre en una línea debajo de un símbolo pequeño.
   final bool compact;
+
+  /// Muchas palabras en poco ancho: el borde deja su sitio al símbolo.
+  final bool tight;
   const PictoButton({
     super.key,
     required this.picto,
@@ -38,6 +41,7 @@ class PictoButton extends StatelessWidget {
     this.suggested = false,
     this.direction = Axis.vertical,
     this.compact = false,
+    this.tight = false,
   });
 
   @override
@@ -74,7 +78,9 @@ class PictoButton extends StatelessWidget {
         child: InkWell(
           onTap: onTap,
           child: Padding(
-            padding: const EdgeInsets.all(10),
+            padding: tight
+                ? const EdgeInsets.symmetric(horizontal: 3, vertical: 10)
+                : const EdgeInsets.all(10),
             child: compact
                 ? Column(
                     mainAxisAlignment: MainAxisAlignment.center,

@@ -127,6 +127,17 @@ class _AdultScreenState extends State<AdultScreen> {
     return null;
   }
 
+  Future<String?> _emptyGarden() async {
+    final confirmed = await _confirm(
+      'Vaciar el huerto',
+      'Se quitan las plantas y lo que hay en la cesta. No se puede recuperar. '
+          'Conviene que el niño lo sepa antes.',
+      'Vaciar',
+    );
+    if (confirmed) await widget.app.emptyGarden();
+    return null;
+  }
+
   Future<String?> _remove() async {
     final confirmed = await _confirm(
       'Quitar el tablero',
@@ -250,6 +261,26 @@ class _AdultScreenState extends State<AdultScreen> {
                         ),
                       ),
                     ),
+                  title('El huerto'),
+                  Text(
+                    app.garden.isEmpty
+                        ? 'Todavía no hay nada sembrado. Se guarda solo en este '
+                              'dispositivo.'
+                        : 'Hay ${_count(app.garden.plots.where((p) => p.crop != null).length, 'planta', 'plantas')} y '
+                              '${_count(app.garden.basket.length, 'cosecha', 'cosechas')} en la cesta. '
+                              'Se guarda solo en este dispositivo.',
+                  ),
+                  if (!app.garden.isEmpty)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 8),
+                      child: Align(
+                        alignment: Alignment.centerLeft,
+                        child: OutlinedButton(
+                          onPressed: _busy ? null : () => _run(_emptyGarden),
+                          child: const Text('Vaciar el huerto'),
+                        ),
+                      ),
+                    ),
                   title('Voz'),
                   if (!app.voice.available.value)
                     const Text(
@@ -297,7 +328,13 @@ class _AdultScreenState extends State<AdultScreen> {
                     '• Un animal pide en su globo. En «Cocina» se elige la comida, se echan los ingredientes y «Dar» se la sirve.\n'
                     '• Los ingredientes se tocan. También vale repetir la palabra: «Sopa» otra vez echa el siguiente.\n'
                     '• Si le da otra cosa, se la come igual y sigue pidiendo la suya. No está mal: es otra forma de probar.\n'
-                    '• «Ven» trae más animales, hasta tres. Esperan sin prisa.',
+                    '• «Ven» trae más animales, hasta tres. Esperan sin prisa.\n\n'
+                    'El huerto\n'
+                    '• Sembrar, regar, esperar; regar y esperar otra vez, y cosechar. «Ayuda» señala cuál sigue.\n'
+                    '• Al «Esperar», el sol se pone y vuelve a salir. Son unos seis segundos: buen momento para mirar juntos y no decir nada.\n'
+                    '• Las plantas nunca se secan ni se estropean. La gota avisa de que quieren agua, sin prisa.\n'
+                    '• Tocar una planta hace lo que le toca, y tocar el sol es esperar.\n'
+                    '• Lo que cosecha para la sopa y el jugo aparece en su cesta en la cocina de «La mesa». Si no tiene, también se puede cocinar.',
                   ),
                   title('Símbolos'),
                   const Text(

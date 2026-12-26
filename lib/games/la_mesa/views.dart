@@ -1,83 +1,48 @@
 import 'dart:math';
 import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
-import '../../app/picto_button.dart';
 import '../../app/theme.dart';
 import '../../core/picto.dart';
 import '../activity.dart';
 import '../cells.dart';
+import '../parts.dart';
 import 'table.dart';
 
 const _wall = Color(0xFFFBF0E0);
 const _wood = Color(0xFFC98F54), _edge = Color(0xFFB0743D);
 const _plate = 16857;
 
-ImageProvider _symbol(int id) => AssetImage('assets/pictograms/$id.png');
-
 /// Mesa o cocina, según dónde esté el niño.
-class TableScene extends StatefulWidget {
+class TableScene extends StatelessWidget {
   final TableActivity scene;
   final String Function(String) label;
   const TableScene(this.scene, this.label, {super.key});
-  @override
-  State<TableScene> createState() => _TableSceneState();
-}
 
-class _TableSceneState extends State<TableScene> {
   @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    // Cargados antes de hacer falta: nadie llega sin dibujo.
-    final setup = widget.scene.setup;
-    final images = [
-      _symbol(_plate),
-      setup.picto(Words.happy).image,
-      for (final animal in Animal.values) _symbol(animal.symbol),
-      for (final dish in Dish.values) ...[
-        _symbol(dish.tool),
-        setup.picto(dish.word).image,
-        for (final need in dish.needs) setup.picto(need).image,
+  Widget build(BuildContext context) {
+    final setup = scene.setup;
+    return Preloaded(
+      [
+        symbol(_plate),
+        symbol(Basket.picture),
+        setup.picto(Words.happy).image,
+        for (final animal in Animal.values) symbol(animal.symbol),
+        for (final dish in Dish.values) ...[
+          symbol(dish.tool),
+          setup.picto(dish.word).image,
+          for (final need in dish.needs) setup.picto(need).image,
+        ],
       ],
-    ];
-    for (final image in images.nonNulls) {
-      precacheImage(image, context, onError: (_, _) {});
-    }
+      child: LayoutBuilder(
+        builder: (context, box) => ListenableBuilder(
+          listenable: scene,
+          builder: (context, _) => scene.inKitchen
+              ? _Kitchen(scene, label, box.biggest)
+              : _Dining(scene, box.biggest),
+        ),
+      ),
+    );
   }
-
-  @override
-  Widget build(BuildContext context) => LayoutBuilder(
-    builder: (context, box) => ListenableBuilder(
-      listenable: widget.scene,
-      builder: (context, _) => widget.scene.inKitchen
-          ? _Kitchen(widget.scene, widget.label, box.biggest)
-          : _Dining(widget.scene, box.biggest),
-    ),
-  );
-}
-
-/// Cuadrado de lado [side] con centro en [center].
-Widget _at(Offset center, double side, Widget child, {Key? key}) => Positioned(
-  key: key,
-  left: center.dx - side / 2,
-  top: center.dy - side / 2,
-  width: side,
-  height: side,
-  child: child,
-);
-
-/// Símbolo o foto. Las fotos van en una tarjeta, como en su tablero.
-class _Food extends StatelessWidget {
-  final Picto picto;
-  const _Food(this.picto);
-  @override
-  Widget build(BuildContext context) => picto.photo
-      ? Center(
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(12),
-            child: PictoImage(picto),
-          ),
-        )
-      : PictoImage(picto);
 }
 
 /// Comida en su plato. [left] es lo que queda por comer.
@@ -92,7 +57,7 @@ class _Plate extends StatelessWidget {
       return Stack(
         clipBehavior: Clip.none,
         children: [
-          Positioned.fill(child: Image(image: _symbol(_plate))),
+          Positioned.fill(child: Image(image: symbol(_plate))),
           if (left > 0)
             Positioned(
               left: side * .18,
@@ -102,7 +67,7 @@ class _Plate extends StatelessWidget {
               child: Transform.scale(
                 scale: left,
                 alignment: const Alignment(0, .8),
-                child: _Food(food),
+                child: Food(food),
               ),
             ),
         ],
@@ -110,65 +75,6 @@ class _Plate extends StatelessWidget {
     },
   );
 }
-
-/// Globo de quien habla, con la punta hacia su cabeza.
-class _BubblePainter extends CustomPainter {
-  final Offset tip;
-  const _BubblePainter(this.tip);
-  @override
-  void paint(Canvas canvas, Size size) {
-    final body = Path()
-      ..addRRect(
-        RRect.fromRectAndRadius(
-          Offset.zero & size,
-          Radius.circular(size.width * .2),
-        ),
-      );
-    final root = size.width * .3;
-    final tail = Path()
-      ..moveTo(root - size.width * .1, size.height * .9)
-      ..lineTo(tip.dx, tip.dy)
-      ..lineTo(root + size.width * .12, size.height * .9)
-      ..close();
-    final shape = Path.combine(PathOperation.union, body, tail);
-    canvas
-      ..drawPath(shape, Paint()..color = Colors.white)
-      ..drawPath(
-        shape,
-        Paint()
-          ..color = AppTheme.outline
-          ..style = PaintingStyle.stroke
-          ..strokeJoin = StrokeJoin.round
-          ..strokeWidth = max(2, size.width * .025),
-      );
-  }
-
-  @override
-  bool shouldRepaint(_BubblePainter old) => old.tip != tip;
-}
-
-/// Decorado quieto: se pinta una vez.
-class _Set extends StatelessWidget {
-  final void Function(Canvas, Size) paint;
-  const _Set(this.paint);
-  @override
-  Widget build(BuildContext context) => IgnorePointer(
-    child: RepaintBoundary(
-      child: CustomPaint(size: Size.infinite, painter: _SetPainter(paint)),
-    ),
-  );
-}
-
-class _SetPainter extends CustomPainter {
-  final void Function(Canvas, Size) draw;
-  const _SetPainter(this.draw);
-  @override
-  void paint(Canvas canvas, Size size) => draw(canvas, size);
-  @override
-  bool shouldRepaint(_SetPainter old) => old.draw != draw;
-}
-
-Paint _flat(int color) => Paint()..color = Color(color);
 
 /// Tablero de madera desde [top], de 0 a 1, hasta abajo.
 void _paintWood(Canvas canvas, Size size, double top) => canvas
@@ -195,14 +101,14 @@ void _paintRoom(Canvas canvas, Size size) {
   final glass = frame.deflate(unit * .06);
   final round = Radius.circular(unit * .07);
   canvas
-    ..drawRRect(RRect.fromRectAndRadius(frame, round), _flat(0xFFFFFDF8))
+    ..drawRRect(RRect.fromRectAndRadius(frame, round), flat(0xFFFFFDF8))
     ..save()
     ..clipRect(glass)
-    ..drawRect(glass, _flat(0xFFD6EAF0))
+    ..drawRect(glass, flat(0xFFD6EAF0))
     ..drawCircle(
       glass.topRight + Offset(-unit * .2, unit * .2),
       unit * .09,
-      _flat(0xFFFBEBBF),
+      flat(0xFFFBEBBF),
     )
     ..drawOval(
       Rect.fromCenter(
@@ -210,7 +116,7 @@ void _paintRoom(Canvas canvas, Size size) {
         width: unit * 1.1,
         height: unit * .8,
       ),
-      _flat(0xFFC9E2C6),
+      flat(0xFFC9E2C6),
     )
     ..drawOval(
       Rect.fromCenter(
@@ -218,7 +124,7 @@ void _paintRoom(Canvas canvas, Size size) {
         width: unit * 1.2,
         height: unit * .72,
       ),
-      _flat(0xFFB7D8B6),
+      flat(0xFFB7D8B6),
     )
     ..restore()
     ..drawRect(
@@ -227,21 +133,21 @@ void _paintRoom(Canvas canvas, Size size) {
         width: unit * .05,
         height: frame.height,
       ),
-      _flat(0xFFFFFDF8),
+      flat(0xFFFFFDF8),
     );
   final lamp = Offset(size.width * .86, size.height * .13);
   final shade = unit * .3;
   canvas
     ..drawRect(
       Rect.fromLTRB(lamp.dx - 2, 0, lamp.dx + 2, lamp.dy),
-      _flat(0xFFB9AE9E),
+      flat(0xFFB9AE9E),
     )
     ..drawArc(
       Rect.fromCircle(center: lamp + Offset(0, shade * .9), radius: shade),
       pi,
       pi,
       true,
-      _flat(0xFFF2B8AC),
+      flat(0xFFF2B8AC),
     )
     ..drawArc(
       Rect.fromCircle(
@@ -251,7 +157,7 @@ void _paintRoom(Canvas canvas, Size size) {
       0,
       pi,
       true,
-      _flat(0xFFFFFDF8),
+      flat(0xFFFFFDF8),
     );
 }
 
@@ -260,8 +166,8 @@ void _paintDiningTable(Canvas canvas, Size size) =>
 
 /// Azulejos y encimera.
 void _paintKitchen(Canvas canvas, Size size) {
-  canvas.drawRect(Offset.zero & size, _flat(0xFFDDEBE9));
-  final line = _flat(0xFFCBDEDC)..strokeWidth = max(2, size.height * .006);
+  canvas.drawRect(Offset.zero & size, flat(0xFFDDEBE9));
+  final line = flat(0xFFCBDEDC)..strokeWidth = max(2, size.height * .006);
   final tile = size.height * .125;
   for (var row = 0; row < 3; row++) {
     final y = size.height * _Kitchen._counter - tile * (row + 1);
@@ -298,13 +204,13 @@ class _Dining extends StatelessWidget {
     return Stack(
       fit: StackFit.expand,
       children: [
-        const _Set(_paintRoom),
+        const Backdrop(_paintRoom),
         // Quien camina pasa por detrás de los que están sentados.
         for (final guest in scene.guests)
           if (guest.way != 0) _guest(guest),
         for (final guest in scene.guests)
           if (guest.way == 0) _guest(guest),
-        const _Set(_paintDiningTable),
+        const Backdrop(_paintDiningTable),
         if (serving != null) _serving(serving),
         if (talking != null) _bubble(talking),
       ],
@@ -341,7 +247,7 @@ class _Dining extends StatelessWidget {
           label: animal.label,
           onTap: () => scene.greet(guest),
           child: Image(
-            image: _symbol(animal.symbol),
+            image: symbol(animal.symbol),
             filterQuality: FilterQuality.medium,
           ),
         ),
@@ -352,7 +258,7 @@ class _Dining extends StatelessWidget {
   Widget _serving(Serving serving) {
     final side = min(_body * .68, size.height * (1 - _top) * 1.25);
     final x = min(_seat(serving.seat) + _body * .2, size.width - side * .52);
-    return _at(
+    return at(
       Offset(
         ui.lerpDouble(size.width + side, x, serving.way)!,
         size.height * (_top + (1 - _top) * .56),
@@ -375,7 +281,7 @@ class _Dining extends StatelessWidget {
     );
     final what = scene.setup.picto(guest.fed ? Words.happy : guest.wish.word);
     final breath = scene.breath * sin(scene.clock * 1.7);
-    return _at(
+    return at(
       center,
       side,
       Transform.scale(
@@ -384,10 +290,10 @@ class _Dining extends StatelessWidget {
           label: guest.fed ? 'Está contento' : 'Quiere ${what.text}',
           onTap: () => scene.point(guest),
           child: CustomPaint(
-            painter: _BubblePainter(head - center + Offset(side / 2, side / 2)),
+            painter: BubblePainter(head - center + Offset(side / 2, side / 2)),
             child: Padding(
               padding: EdgeInsets.all(side * .1),
-              child: _Food(what),
+              child: Food(what),
             ),
           ),
         ),
@@ -434,7 +340,7 @@ class _Kitchen extends StatelessWidget {
     return Stack(
       fit: StackFit.expand,
       children: [
-        const _Set(_paintKitchen),
+        const Backdrop(_paintKitchen),
         if (scene.asking case final guest?) _window(guest),
         for (final dish in Dish.values) _appliance(dish),
         Positioned.fromRect(
@@ -487,7 +393,7 @@ class _Kitchen extends StatelessWidget {
                 top: height * 1.02 - body * animal.feet,
                 width: body,
                 height: body,
-                child: Image(image: _symbol(animal.symbol)),
+                child: Image(image: symbol(animal.symbol)),
               ),
               Positioned(
                 right: width * .06,
@@ -502,7 +408,7 @@ class _Kitchen extends StatelessWidget {
                   ),
                   child: Padding(
                     padding: EdgeInsets.all(height * .07),
-                    child: _Food(wish),
+                    child: Food(wish),
                   ),
                 ),
               ),
@@ -521,7 +427,7 @@ class _Kitchen extends StatelessWidget {
     // Lo que no se usa se aparta: hay menos donde mirar.
     final fade = scene.cooking == null || chosen ? 1.0 : .35;
     final shake = boiling ? sin(scene.clock * 11) * .022 : 0.0;
-    return _at(
+    return at(
       _place(dish),
       _tool,
       Touchable(
@@ -541,7 +447,7 @@ class _Kitchen extends StatelessWidget {
               angle: shake,
               alignment: Alignment(0, dish.base * 2 - 1),
               child: Image(
-                image: _symbol(dish.tool),
+                image: symbol(dish.tool),
                 opacity: AlwaysStoppedAnimation(fade),
               ),
             ),
@@ -552,13 +458,15 @@ class _Kitchen extends StatelessWidget {
     );
   }
 
+  /// Lo que el niño cosechó en su huerto viene en su cesta.
   Widget _ingredient(Dish dish, Word need) {
     final picto = scene.setup.picto(need);
+    final own = scene.setup.garden.has(need);
     return Positioned.fromRect(
       key: ValueKey(need.text),
       rect: _slot(dish.needs.indexOf(need)),
       child: Touchable(
-        label: 'Echar ${picto.text}',
+        label: 'Echar ${picto.text}${own ? ' de tu huerto' : ''}',
         onTap: () => scene.drop(need),
         child: CellFrame(
           strong: scene.pointed,
@@ -567,7 +475,7 @@ class _Kitchen extends StatelessWidget {
               padding: const EdgeInsets.all(6),
               child: Column(
                 children: [
-                  Expanded(child: _Food(picto)),
+                  Expanded(child: own ? InBasket(picto) : Food(picto)),
                   if (box.maxHeight >= 84)
                     CellName(label(picto.text), size: 16),
                 ],
@@ -585,14 +493,14 @@ class _Kitchen extends StatelessWidget {
     final t = ease(scene.flight);
     final to = _place(dish) - Offset(0, _tool * .22);
     final side = from.shortestSide * ui.lerpDouble(.8, .35, t)!;
-    return _at(
+    return at(
       Offset.lerp(from.center, to, t)! -
           Offset(0, sin(pi * t) * size.height * .16),
       side,
       IgnorePointer(
         child: Opacity(
           opacity: ((1 - t) * 8).clamp(0, 1),
-          child: _Food(scene.setup.picto(need)),
+          child: Food(scene.setup.picto(need)),
         ),
       ),
     );
@@ -603,7 +511,7 @@ class _Kitchen extends StatelessWidget {
     final side = board.height * 1.12;
     final t = scene.out;
     final breath = scene.breath * sin(scene.clock * 2.2);
-    return _at(
+    return at(
       Offset.lerp(_place(dish), board.center + Offset(0, side * .08), t)! -
           Offset(
             0,

@@ -1,9 +1,7 @@
-import 'dart:collection';
-import 'dart:math';
 import 'package:flutter/material.dart';
 import '../../core/picto.dart';
-import '../../core/settings.dart';
 import '../activity.dart';
+import '../script.dart';
 import 'views.dart';
 
 /// Quien viene a comer. Su símbolo mira a la derecha: hacia allí camina.
@@ -68,27 +66,10 @@ class Serving {
   Serving(this.dish, this.seat);
 }
 
-/// Paso de algo que se pidió: llegar, echar, cocer, servir, comer, irse.
-class _Beat {
-  final double seconds;
-
-  /// Coloca la escena en ese momento del paso, de 0 a 1.
-  final void Function(double) show;
-  final VoidCallback? end;
-
-  /// Sin movimiento, la escena espera aquí: si no, no se vería.
-  final bool rest;
-  _Beat(this.seconds, this.show, {this.end, this.rest = false});
-}
-
-/// Sube y baja una vez.
-double _hump(double t) => t <= 0 || t >= 1 ? 0 : sin(pi * t);
-
 /// Mesa con animales que piden comida. «Cocina» lleva a prepararla, «Dar» se
 /// la sirve; come, se va contento y llega otro. «Ven» trae más.
-class TableActivity extends Activity {
+class TableActivity extends ScriptedActivity {
   static const seats = 3;
-  final ActivitySetup setup;
   final List<Guest> guests = [];
   bool inKitchen = false;
   Serving? serving;
@@ -112,23 +93,16 @@ class TableActivity extends Activity {
   /// «Ayuda» señala qué tocar.
   bool pointed = false;
 
-  /// Cuánto se nota la respiración: así empieza y acaba sin saltos.
-  double breath = 0;
-  double clock = 0;
-  final Queue<_Beat> _script = Queue();
-  double _spent = 0, _energy = 0;
-  bool _awake = false;
   final List<Animal> _animals = [];
   final List<Dish> _wishes = [];
   Dish? _last;
 
-  TableActivity(this.setup) : super(setup.motion) {
+  TableActivity(super.setup) {
     guests.add(_guest(_order.first));
   }
 
   /// El primero se sienta en el centro.
   static const _order = [1, 2, 0];
-  bool get _still => motion == Motion.still;
 
   /// Quien pide ahora: de uno en uno, por orden de llegada.
   Guest? get asking => guests.where((g) => !g.fed && g.way == 0).firstOrNull;
@@ -150,9 +124,6 @@ class TableActivity extends Activity {
     if (cooking == null) return asking?.wish.word;
     return missing.isEmpty ? Words.give : null;
   }
-
-  @override
-  bool get moving => _awake;
 
   @override
   String get description {
@@ -190,54 +161,14 @@ class TableActivity extends Activity {
     return Guest(animal, seat, _last = _wishes.removeAt(0), way: way);
   }
 
-  // ---- Pasos
-
-  void _advance(double time) {
-    _spent += time;
-    while (_script.isNotEmpty) {
-      final beat = _script.first;
-      if (_spent < beat.seconds) return beat.show(_spent / beat.seconds);
-      _spent -= beat.seconds;
-      _complete();
-    }
-    _spent = 0;
-  }
-
-  bool _complete() {
-    final beat = _script.removeFirst()..show(1);
-    beat.end?.call();
-    return beat.rest;
-  }
-
-  /// Una palabra nueva tiene efecto ya: lo que estaba en marcha se da por
-  /// hecho.
-  void _finish() {
-    while (_script.isNotEmpty) {
-      _complete();
-    }
-    _spent = 0;
-  }
-
-  void _go() {
-    if (_still) {
-      while (_script.isNotEmpty) {
-        if (_complete()) break;
-      }
-    } else {
-      _energy = 5;
-      _awake = true;
-    }
-    notifyListeners();
-  }
-
   // ---- Palabras
 
   @override
   Picto? ask(Word word) {
     // Sin movimiento, quien ha comido sigue ahí hasta la siguiente palabra;
     // entonces se va y llega otro.
-    final waiting = _still && _script.isNotEmpty;
-    _finish();
+    final waiting = still && script.isNotEmpty;
+    finish();
     pointed = false;
     Picto? extra;
     if (word == Words.kitchen) {
@@ -252,7 +183,7 @@ class TableActivity extends Activity {
         if (dish.word == word) extra = _cook(dish);
       }
     }
-    _go();
+    go();
     return extra;
   }
 
@@ -262,10 +193,10 @@ class TableActivity extends Activity {
         .firstOrNull;
     if (seat == null) {
       // No cabe nadie más: responden los que están.
-      _script.add(
-        _Beat(.9, (t) {
+      script.add(
+        Beat(.9, (t) {
           for (final guest in guests) {
-            guest.jump = _hump(t);
+            guest.jump = hump(t);
           }
         }),
       );
@@ -273,12 +204,12 @@ class TableActivity extends Activity {
     }
     final guest = _guest(seat, way: -1);
     guests.add(guest);
-    _script.add(_arrival(guest));
+    script.add(_arrival(guest));
     return Picto(guest.animal.label);
   }
 
-  _Beat _arrival(Guest guest) =>
-      _Beat(1.5 + .35 * guest.seat, (t) => guest.way = t - 1);
+  Beat _arrival(Guest guest) =>
+      Beat(1.5 + .35 * guest.seat, (t) => guest.way = t - 1);
 
   /// Elige qué cocinar. Repetir la palabra echa el siguiente ingrediente: se
   /// puede jugar entero sin tocar la escena.
@@ -289,7 +220,7 @@ class TableActivity extends Activity {
       missing = [...dish.needs];
       ready = false;
     } else if (ready) {
-      _script.add(_Beat(.8, (t) => bounce = _hump(t)));
+      script.add(Beat(.8, (t) => bounce = hump(t)));
     } else {
       final next = missing.first;
       _add(next);
@@ -302,12 +233,12 @@ class TableActivity extends Activity {
     missing.remove(ingredient);
     flying = ingredient;
     flight = 0;
-    _script.add(_Beat(.8, (t) => flight = t, end: () => flying = null));
+    script.add(Beat(.8, (t) => flight = t, end: () => flying = null));
     if (missing.isNotEmpty) return;
-    _script
-      ..add(_Beat(2.4, (t) => boiling = t < 1))
+    script
+      ..add(Beat(2.4, (t) => boiling = t < 1))
       ..add(
-        _Beat(.8, (t) {
+        Beat(.8, (t) {
           ready = true;
           out = ease(t);
         }),
@@ -325,30 +256,30 @@ class TableActivity extends Activity {
     cooking = null;
     ready = inKitchen = false;
     final plate = serving = Serving(dish, guest.seat);
-    _script.add(_Beat(1.3, (t) => plate.way = ease(t)));
+    script.add(Beat(1.3, (t) => plate.way = ease(t)));
     for (var bite = 0; bite < 3; bite++) {
-      _script.add(
-        _Beat(1, (t) {
-          guest.bend = _hump(t);
+      script.add(
+        Beat(1, (t) {
+          guest.bend = hump(t);
           plate.left = 1 - (bite + ease((t - .4) / .3)) / 3;
         }),
       );
     }
     if (guest.wish != dish) {
-      _script
-        ..add(_Beat(.8, (t) => nudge = _hump(t), rest: true))
-        ..add(_Beat(.1, (_) => serving = null));
+      script
+        ..add(Beat(.8, (t) => nudge = hump(t), rest: true))
+        ..add(Beat(.1, (_) => serving = null));
       return setup.picto(dish.word);
     }
-    _script
+    script
       ..add(
-        _Beat(1.5, (t) {
+        Beat(1.5, (t) {
           guest.fed = true;
-          guest.jump = _hump(t * 3 % 1);
+          guest.jump = hump(t * 3 % 1);
         }, rest: true),
       )
       ..add(
-        _Beat(
+        Beat(
           1.9,
           (t) {
             serving = null;
@@ -358,22 +289,20 @@ class TableActivity extends Activity {
             guests.remove(guest);
             final next = _guest(guest.seat, way: -1);
             guests.add(next);
-            _script.add(_arrival(next));
+            script.add(_arrival(next));
           },
         ),
       );
     return setup.picto(dish.word);
   }
 
-  /// Todo quieto al momento. En la cocina, además, vuelve a la mesa; lo que
-  /// estaba haciendo espera allí.
+  /// En la cocina, además, vuelve a la mesa; lo que estaba haciendo espera
+  /// allí.
   @override
   void stop() {
-    if (inKitchen) _finish();
+    if (inKitchen) finish();
     inKitchen = pointed = false;
-    _energy = 0;
-    _awake = false;
-    notifyListeners();
+    super.stop();
   }
 
   @override
@@ -384,64 +313,35 @@ class TableActivity extends Activity {
 
   // ---- Tocar
 
-  /// Sigue lo que «Parar» dejó a medias o, si no había nada, hace [beat].
-  void _touch(Picto name, _Beat beat) {
-    setup.say(name);
-    if (_still) return notifyListeners();
-    if (_script.isEmpty) _script.add(beat);
-    _go();
-  }
-
-  void greet(Guest guest) => _touch(
-    Picto(guest.animal.label),
-    _Beat(.8, (t) => guest.jump = _hump(t)),
-  );
+  void greet(Guest guest) =>
+      touch(Picto(guest.animal.label), Beat(.8, (t) => guest.jump = hump(t)));
 
   /// Nombra lo que dice el globo.
-  void point(Guest guest) => _touch(
+  void point(Guest guest) => touch(
     setup.picto(guest.fed ? Words.happy : guest.wish.word),
-    _Beat(.8, (t) => nudge = _hump(t)),
+    Beat(.8, (t) => nudge = hump(t)),
   );
 
   void taste() =>
-      _touch(setup.picto(cooking!.word), _Beat(.8, (t) => bounce = _hump(t)));
+      touch(setup.picto(cooking!.word), Beat(.8, (t) => bounce = hump(t)));
 
   /// Tocar un aparato es pedir lo que hace.
   void use(Dish dish) => setup.say(ask(dish.word) ?? setup.picto(dish.word));
 
   void drop(Word ingredient) {
     if (!missing.contains(ingredient)) return;
-    _finish();
+    finish();
     pointed = false;
     setup.say(setup.picto(ingredient));
     _add(ingredient);
-    _go();
+    go();
   }
 
   /// Vuelve a la mesa por la ventana de la cocina.
   void leave() {
-    _finish();
+    finish();
     inKitchen = pointed = false;
-    _go();
-  }
-
-  @override
-  void step(double seconds) {
-    if (!_awake) return;
-    final time = motion == Motion.soft ? seconds * .6 : seconds;
-    clock += time;
-    if (_script.isNotEmpty) {
-      _advance(time);
-    } else {
-      _energy -= seconds;
-    }
-    final wanted = _energy > 1 ? 1 : 0;
-    breath += (wanted - breath) * min(1, time * 4);
-    if (_energy <= 0) {
-      breath = 0;
-      _awake = false;
-    }
-    notifyListeners();
+    go();
   }
 
   @override
