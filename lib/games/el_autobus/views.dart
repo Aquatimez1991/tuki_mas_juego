@@ -369,77 +369,87 @@ class _Bus extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    canvas.scale(size.width);
+    // Cada medida se agranda antes de dibujar. Con canvas.scale, Android traza
+    // las curvas como si fueran diminutas y salen con esquinas.
+    final long = size.width;
+    Offset spot(double x, double y) => Offset(x, y) * long;
+    Rect area(Rect part) => part.topLeft * long & part.size * long;
+    Path shape(Path part) =>
+        part.transform(Matrix4.diagonal3Values(long, long, 1).storage);
     final edge = Paint()
       ..style = PaintingStyle.stroke
-      ..strokeWidth = line
+      ..strokeWidth = line * long
       ..strokeJoin = StrokeJoin.round;
     final glass = flat(0xFFE3F3F8);
-    final body = Path()
-      ..moveTo(.05, .015)
-      ..lineTo(.86, .015)
-      ..quadraticBezierTo(.94, .015, .955, .09)
-      ..lineTo(.988, .3)
-      ..quadraticBezierTo(.992, .32, .992, .35)
-      ..lineTo(.992, .45)
-      ..quadraticBezierTo(.992, .475, .965, .475)
-      ..lineTo(.035, .475)
-      ..quadraticBezierTo(.01, .475, .01, .45)
-      ..lineTo(.01, .055)
-      ..quadraticBezierTo(.01, .015, .05, .015)
-      ..close();
+    final body = shape(
+      Path()
+        ..moveTo(.05, .015)
+        ..lineTo(.86, .015)
+        ..quadraticBezierTo(.94, .015, .955, .09)
+        ..lineTo(.988, .3)
+        ..quadraticBezierTo(.992, .32, .992, .35)
+        ..lineTo(.992, .45)
+        ..quadraticBezierTo(.992, .475, .965, .475)
+        ..lineTo(.035, .475)
+        ..quadraticBezierTo(.01, .475, .01, .45)
+        ..lineTo(.01, .055)
+        ..quadraticBezierTo(.01, .015, .05, .015)
+        ..close(),
+    );
     canvas
       ..drawPath(body, flat(0xFFB4D236))
       ..save()
       ..clipPath(body)
-      ..drawRect(const Rect.fromLTRB(0, .395, 1, .5), flat(0xFFFFDB2E))
-      ..drawLine(const Offset(0, .395), const Offset(1, .395), edge)
+      ..drawRect(area(const Rect.fromLTRB(0, .395, 1, .5)), flat(0xFFFFDB2E))
+      ..drawLine(spot(0, .395), spot(1, .395), edge)
       ..restore()
       ..drawPath(body, edge);
 
     for (var seat = 0; seat < BusActivity.seats; seat++) {
       final frame = RRect.fromRectAndRadius(
-        window(seat),
-        const Radius.circular(corner),
+        area(window(seat)),
+        Radius.circular(corner * long),
       );
       canvas
         ..drawRRect(frame, glass)
-        ..drawRRect(frame.deflate(line / 2), edge);
+        ..drawRRect(frame.deflate(line * long / 2), edge);
     }
-    final front = Path()
-      ..moveTo(.838, .065)
-      ..lineTo(.9, .065)
-      ..quadraticBezierTo(.92, .065, .925, .09)
-      ..lineTo(.952, .265)
-      ..lineTo(.838, .265)
-      ..close();
+    final front = shape(
+      Path()
+        ..moveTo(.838, .065)
+        ..lineTo(.9, .065)
+        ..quadraticBezierTo(.92, .065, .925, .09)
+        ..lineTo(.952, .265)
+        ..lineTo(.838, .265)
+        ..close(),
+    );
     canvas
       ..drawPath(front, glass)
       ..drawPath(front, edge)
-      ..drawCircle(const Offset(.952, .345), .017, flat(0xFFFFF6C9))
-      ..drawCircle(const Offset(.952, .345), .017, edge);
+      ..drawCircle(spot(.952, .345), .017 * long, flat(0xFFFFF6C9))
+      ..drawCircle(spot(.952, .345), .017 * long, edge);
 
     // Las dos hojas se recogen a los lados.
-    canvas.drawRect(door, flat(0xFF6E7F86));
+    canvas.drawRect(area(door), flat(0xFF6E7F86));
     final leaf = door.width / 2 * (1 - .8 * open);
     for (final hinge in [door.left, door.right - leaf]) {
-      final panel = Rect.fromLTWH(hinge, door.top, leaf, door.height);
+      final panel = area(Rect.fromLTWH(hinge, door.top, leaf, door.height));
       canvas
         ..drawRect(panel, glass)
         ..drawRect(panel, edge);
     }
-    canvas.drawRect(door, edge);
+    canvas.drawRect(area(door), edge);
 
     for (final x in const [.17, .585]) {
       canvas
         ..save()
-        ..translate(x, height - wheel)
+        ..translate(x * long, (height - wheel) * long)
         ..rotate(turn)
-        ..drawCircle(Offset.zero, wheel, flat(0xFF000000))
-        ..drawCircle(Offset.zero, wheel * .62, flat(0xFFC4CBCC));
+        ..drawCircle(Offset.zero, wheel * long, flat(0xFF000000))
+        ..drawCircle(Offset.zero, wheel * .62 * long, flat(0xFFC4CBCC));
       for (var i = 0; i < 5; i++) {
         canvas
-          ..drawCircle(const Offset(0, -wheel * .36), .006, flat(0xFF000000))
+          ..drawCircle(spot(0, -wheel * .36), .006 * long, flat(0xFF000000))
           ..rotate(pi * 2 / 5);
       }
       canvas.restore();
