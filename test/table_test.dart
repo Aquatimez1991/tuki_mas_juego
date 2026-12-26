@@ -1,4 +1,6 @@
+import 'dart:io';
 import 'dart:math';
+import 'dart:ui' as ui;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tuki_mas_juegos/core/picto.dart';
 import 'package:tuki_mas_juegos/core/settings.dart';
@@ -266,6 +268,27 @@ void main() {
       'mi ${dish.word.text}',
       'mi ${dish.needs[0].text}',
     ]);
+  });
+
+  test('el globo de cada animal apunta a lo alto de su cabeza', () async {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    for (final animal in Animal.values) {
+      final file = File('assets/pictograms/${animal.symbol}.png');
+      final codec = await ui.instantiateImageCodec(file.readAsBytesSync());
+      final image = (await codec.getNextFrame()).image;
+      final pixels = (await image.toByteData())!;
+      final x = (animal.head.dx * image.width).round();
+      var y = 0;
+      while (pixels.getUint8((y * image.width + x) * 4 + 3) < 128) {
+        y++;
+      }
+      // Justo encima del dibujo, sin taparlo ni quedarse en el aire.
+      expect(
+        y / image.height - animal.head.dy,
+        inInclusiveRange(-.005, .025),
+        reason: animal.label,
+      );
+    }
   });
 
   test('tocar cualquier cosa en cualquier momento nunca lo rompe', () {

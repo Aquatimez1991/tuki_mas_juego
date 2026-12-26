@@ -287,9 +287,10 @@ class _Dining extends StatelessWidget {
   double get _body => min(size.width * .36, size.height * .6);
   double _seat(int seat) => size.width * (.17 + .32 * seat);
 
-  /// Altura de la cabeza de [animal] sentado: la mesa le tapa las patas.
-  double _headY(Animal animal) =>
-      _edgeY + _body * (.13 - animal.feet + animal.head);
+  /// Esquina de la imagen de [animal], centrada en [x]: la mesa le tapa las
+  /// patas.
+  Offset _corner(Animal animal, double x) =>
+      Offset(x - _body / 2, _edgeY + _body * (.13 - animal.feet));
 
   @override
   Widget build(BuildContext context) {
@@ -321,10 +322,11 @@ class _Dining extends StatelessWidget {
     final lift = walking ? sin(stride).abs() * .06 : guest.jump * .13;
     final lean = walking ? sin(stride) * .035 : guest.bend * .2;
     final breath = scene.breath * sin(scene.clock * 2.2 + guest.seat * 1.4);
+    final corner = _corner(animal, x);
     return Positioned(
       key: ObjectKey(guest),
-      left: x - body / 2,
-      top: _edgeY + body * (.13 - animal.feet),
+      left: corner.dx,
+      top: corner.dy,
       width: body,
       height: body,
       child: Transform(
@@ -363,11 +365,13 @@ class _Dining extends StatelessWidget {
   }
 
   Widget _bubble(Guest guest) {
-    final head = Offset(_seat(guest.seat) + _body * .36, _headY(guest.animal));
-    final side = min(_body * .62, size.height * .3);
+    final animal = guest.animal;
+    final head = _corner(animal, _seat(guest.seat)) + animal.head * _body;
+    // Cabe entero encima de quien habla, sin taparle la cabeza.
+    final side = [_body * .62, size.height * .3, head.dy * .88].reduce(min);
     final center = Offset(
       (head.dx + side * .42).clamp(side * .55, size.width - side * .55),
-      max(side * .55, head.dy - side * .68),
+      max(side * .53, head.dy - side * .68),
     );
     final what = scene.setup.picto(guest.fed ? Words.happy : guest.wish.word);
     final breath = scene.breath * sin(scene.clock * 1.7);
