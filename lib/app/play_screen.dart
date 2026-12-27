@@ -39,6 +39,8 @@ class _PlayScreenState extends State<PlayScreen>
       garden: widget.app.garden,
       saveTank: widget.app.saveTank,
       saveGarden: widget.app.saveGarden,
+      play: widget.app.play,
+      hush: widget.app.sound.stop,
     ),
   );
   late final Ticker _ticker;
@@ -113,8 +115,18 @@ class _PlayScreenState extends State<PlayScreen>
   void _finish() {
     // Nada de lo que estaba en marcha habla ya por encima.
     _ticker.stop();
+    widget.app.sound.stop();
     widget.app.voice.say([widget.app.picto(Words.done)]);
     Navigator.pop(context);
+  }
+
+  void _openWords() {
+    // Sus palabras se oyen sin música.
+    widget.app.sound.stop();
+    Navigator.push(
+      context,
+      MaterialPageRoute<void>(builder: (_) => WordsScreen(app: widget.app)),
+    );
   }
 
   Widget _word(
@@ -275,12 +287,7 @@ class _PlayScreenState extends State<PlayScreen>
                             label: widget.app.label('Mis palabras'),
                             direction: Axis.horizontal,
                             compact: narrow,
-                            onTap: () => Navigator.push(
-                              context,
-                              MaterialPageRoute<void>(
-                                builder: (_) => WordsScreen(app: widget.app),
-                              ),
-                            ),
+                            onTap: _openWords,
                           ),
                         ),
                         Expanded(

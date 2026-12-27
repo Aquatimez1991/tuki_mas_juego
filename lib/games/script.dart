@@ -82,14 +82,15 @@ abstract class ScriptedActivity extends Activity {
     _spent = 0;
   }
 
+  /// Lo cumple y sigue respirando [calm] segundos.
   @protected
-  void go() {
+  void go([double calm = 5]) {
     if (still) {
       while (script.isNotEmpty) {
         if (_complete()) break;
       }
     } else {
-      _energy = 5;
+      _energy = calm;
       _awake = true;
     }
     notifyListeners();

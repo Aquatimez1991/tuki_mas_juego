@@ -1,10 +1,12 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'board.dart';
 import 'garden.dart';
 import 'picto.dart';
 import 'settings.dart';
+import 'sound.dart';
 import 'tank.dart';
 import 'tuki_copy.dart';
 import 'voice.dart';
@@ -13,9 +15,11 @@ import 'voice.dart';
 class AppState extends ChangeNotifier {
   final Directory directory;
   final Voice voice;
+  final Sound sound;
   final BoardStore _boards;
-  AppState({required this.directory, required this.voice})
-    : _boards = BoardStore(directory);
+  AppState({required this.directory, required this.voice, SoundBackend? sound})
+    : sound = Sound(sound, voice),
+      _boards = BoardStore(directory);
 
   Settings _settings = const Settings();
   Settings get settings => _settings;
@@ -103,6 +107,16 @@ class AppState extends ChangeNotifier {
     _garden = Garden();
     await saveGarden();
     notifyListeners();
+  }
+
+  /// Música de un juego, al volumen de la voz.
+  void play(Uint8List wav, void Function(double?) at) =>
+      sound.play(wav, settings.music ? settings.volume : 0, at);
+
+  /// Ni voz ni música.
+  void hush() {
+    voice.stop();
+    sound.stop();
   }
 
   Future<void> useBoard(CopyProfile profile) async {

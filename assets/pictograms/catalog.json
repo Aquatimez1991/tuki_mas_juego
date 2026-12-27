@@ -1139,5 +1139,128 @@
     "source": "https://arasaac.org/pictograms/es/2629",
     "license": "CC BY-NC-SA",
     "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Música": {
+    "id": 24791,
+    "asset": "assets/pictograms/24791.png",
+    "keywords": [
+      "música"
+    ],
+    "source": "https://arasaac.org/pictograms/es/24791",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Rápido": {
+    "id": 5306,
+    "asset": "assets/pictograms/5306.png",
+    "keywords": [
+      "rápido",
+      "veloz"
+    ],
+    "source": "https://arasaac.org/pictograms/es/5306",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Despacio": {
+    "id": 4676,
+    "asset": "assets/pictograms/4676.png",
+    "keywords": [
+      "lento",
+      "despacio"
+    ],
+    "source": "https://arasaac.org/pictograms/es/4676",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Tambor": {
+    "id": 2578,
+    "asset": "assets/pictograms/2578.png",
+    "keywords": [
+      "tambor"
+    ],
+    "source": "https://arasaac.org/pictograms/es/2578",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Maracas": {
+    "id": 2463,
+    "asset": "assets/pictograms/2463.png",
+    "keywords": [
+      "maracas"
+    ],
+    "source": "https://arasaac.org/pictograms/es/2463",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Pandereta": {
+    "id": 2564,
+    "asset": "assets/pictograms/2564.png",
+    "keywords": [
+      "pandereta"
+    ],
+    "source": "https://arasaac.org/pictograms/es/2564",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Xilófono": {
+    "id": 2616,
+    "asset": "assets/pictograms/2616.png",
+    "keywords": [
+      "xilófono",
+      "xilofón"
+    ],
+    "source": "https://arasaac.org/pictograms/es/2616",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Flauta": {
+    "id": 2396,
+    "asset": "assets/pictograms/2396.png",
+    "keywords": [
+      "flauta"
+    ],
+    "source": "https://arasaac.org/pictograms/es/2396",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Trompeta": {
+    "id": 2607,
+    "asset": "assets/pictograms/2607.png",
+    "keywords": [
+      "trompeta"
+    ],
+    "source": "https://arasaac.org/pictograms/es/2607",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Guitarra": {
+    "id": 2417,
+    "asset": "assets/pictograms/2417.png",
+    "keywords": [
+      "guitarra"
+    ],
+    "source": "https://arasaac.org/pictograms/es/2417",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Piano": {
+    "id": 2521,
+    "asset": "assets/pictograms/2521.png",
+    "keywords": [
+      "piano"
+    ],
+    "source": "https://arasaac.org/pictograms/es/2521",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Violín": {
+    "id": 2615,
+    "asset": "assets/pictograms/2615.png",
+    "keywords": [
+      "violín"
+    ],
+    "source": "https://arasaac.org/pictograms/es/2615",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
   }
 }

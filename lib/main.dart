@@ -5,6 +5,7 @@ import 'package:path_provider/path_provider.dart';
 import 'app/home_screen.dart';
 import 'app/theme.dart';
 import 'core/app_state.dart';
+import 'core/sound.dart';
 import 'core/voice.dart';
 
 Future<void> main() async {
@@ -13,9 +14,10 @@ Future<void> main() async {
   final app = AppState(
     directory: await getApplicationDocumentsDirectory(),
     voice: Voice(DeviceVoice()),
+    sound: DeviceSound(),
   );
-  // Sin voz al salir de la aplicación.
-  AppLifecycleListener(onHide: app.voice.stop);
+  // Nada suena al salir de la aplicación.
+  AppLifecycleListener(onHide: app.hush);
   runApp(TukiMasJuegos(app: app));
   await app.load();
 }

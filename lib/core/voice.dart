@@ -100,6 +100,13 @@ class Voice {
   int _turn = 0;
   (VoiceSettings, double) _wanted = const (VoiceSettings(), 1);
   bool _ready = true;
+  Future<void> _talk = Future.value();
+
+  /// Termina cuando ya no se dice nada. Una voz que no avisa no hace esperar
+  /// para siempre.
+  Future<void> get quiet => _queue
+      .then((_) => _talk)
+      .timeout(const Duration(seconds: 6), onTimeout: () {});
 
   Future<void> _enqueue(Future<void> Function() action) =>
       _queue = _queue.then((_) => action()).catchError((Object _) {});
@@ -125,7 +132,7 @@ class Voice {
       if (turn != _turn) return;
       await _backend.stop();
       // Sin esperar: la cola queda libre para interrumpir.
-      unawaited(_sayAll(words, turn));
+      _talk = _sayAll(words, turn);
     });
   }
 

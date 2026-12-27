@@ -7,8 +7,11 @@ import 'screens.dart';
 void main() {
   late FakeVoice speech;
 
-  Future<void> open(WidgetTester tester) async =>
-      speech = (await openApp(tester)).speech;
+  Future<MemoryApp> open(WidgetTester tester) async {
+    final app = await openApp(tester);
+    speech = app.speech;
+    return app;
+  }
 
   testWidgets('pedir, cocinar y dar de comer en La mesa', (tester) async {
     await open(tester);
@@ -276,5 +279,63 @@ void main() {
     await tester.tap(word('Terminé'));
     await frames(50);
     expect(speech.spoken, ['Ir', 'Saturno', 'Tres', 'Terminé']);
+  });
+
+  testWidgets('música, rápido, otro y silencio en La banda', (tester) async {
+    final app = await open(tester);
+    await tester.tap(tile('La banda'));
+    await tester.pumpAndSettle();
+    Finder scene(String text) => find.bySemanticsLabel(RegExp(text));
+    Future<void> frames(double seconds) async {
+      for (var i = 0; i < seconds * 50; i++) {
+        await tester.pump(const Duration(milliseconds: 20));
+      }
+    }
+
+    expect(scene('^La banda, en silencio'), findsOneWidget);
+    expect(app.player.log, isEmpty);
+    await tester.tap(word('Música'));
+    await frames(2);
+    expect(app.player.log, ['calla', 'listo', 'suena']);
+    expect(scene('^Suena Martinillo\\. '), findsOneWidget);
+    await tester.tap(word('Rápido'));
+    await frames(1);
+    expect(app.player.log.skip(3), ['calla', 'listo', 'suena']);
+    expect(scene('^Suena Martinillo, rápido'), findsOneWidget);
+    await tester.tap(word('Parar'));
+    await frames(.1);
+    expect(app.player.log.last, 'calla');
+    expect(tester.binding.hasScheduledFrame, isFalse);
+    // Sus palabras se oyen sin música, y al volver espera a que la pidan.
+    await tester.tap(word('Música'));
+    await frames(1);
+    expect(app.player.log.last, 'suena');
+    await tester.tap(word('Mis palabras'));
+    await tester.pumpAndSettle();
+    expect(app.player.log.last, 'calla');
+    await tester.tap(find.text('Volver al juego'));
+    await tester.pumpAndSettle();
+    expect(scene('^La banda, en silencio'), findsOneWidget);
+    // Tocar a uno en silencio: suena él solo.
+    speech.spoken.clear();
+    await tester.tap(scene(' con ').at(1));
+    await frames(1);
+    expect(speech.spoken, hasLength(1));
+    expect(app.player.log.last, 'suena');
+    // «Terminé» también calla.
+    await tester.tap(word('Terminé'));
+    await tester.pumpAndSettle();
+    expect(app.player.log.last, 'calla');
+    // Sin música en los ajustes, se mueve igual.
+    await app.update(app.settings.copyWith(music: false));
+    app.player.log.clear();
+    await tester.tap(tile('La banda'));
+    await tester.pumpAndSettle();
+    await tester.tap(word('Música'));
+    await frames(1);
+    expect(scene('^Suena '), findsOneWidget);
+    expect(app.player.log, isNot(contains('suena')));
+    await tester.tap(word('Terminé'));
+    await tester.pumpAndSettle();
   });
 }

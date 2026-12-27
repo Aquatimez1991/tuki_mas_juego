@@ -1,7 +1,9 @@
 import 'dart:async';
 import 'dart:io';
+import 'dart:typed_data';
 import 'package:tuki_mas_juegos/core/app_state.dart';
 import 'package:tuki_mas_juegos/core/settings.dart';
+import 'package:tuki_mas_juegos/core/sound.dart';
 import 'package:tuki_mas_juegos/core/voice.dart';
 
 class FakeVoice implements VoiceBackend {
@@ -41,11 +43,41 @@ class FakeVoice implements VoiceBackend {
   Future<void> stop() async => stops++;
 }
 
+class FakeSound implements SoundBackend {
+  final List<String> log = [];
+  final List<double> volumes = [];
+  void Function(double)? at;
+  Completer<void>? wait;
+  bool broken = false;
+  @override
+  Future<void> prepare(Uint8List wav, double volume) async {
+    if (broken) throw StateError('Sin sonido');
+    log.add('listo');
+    volumes.add(volume);
+    await wait?.future;
+  }
+
+  @override
+  Future<void> start(void Function(double seconds) at) async {
+    log.add('suena');
+    this.at = at;
+  }
+
+  @override
+  Future<void> stop() async => log.add('calla');
+}
+
 /// No escribe en disco: las pruebas de pantalla usan un reloj simulado.
 class MemoryApp extends AppState {
   final FakeVoice speech;
-  MemoryApp(this.speech)
-    : super(directory: Directory('no-existe'), voice: Voice(speech));
+  final FakeSound player;
+  MemoryApp(FakeVoice speech) : this._(speech, FakeSound());
+  MemoryApp._(this.speech, this.player)
+    : super(
+        directory: Directory('no-existe'),
+        voice: Voice(speech),
+        sound: player,
+      );
   Settings _value = const Settings();
   @override
   Settings get settings => _value;

@@ -23,12 +23,28 @@ class VoiceSettings {
 class Settings {
   final Motion motion;
   final double volume;
-  const Settings({this.motion = Motion.normal, this.volume = 1});
-  Settings copyWith({Motion? motion, double? volume}) =>
-      Settings(motion: motion ?? this.motion, volume: volume ?? this.volume);
-  Map<String, dynamic> toJson() => {'motion': motion.name, 'volume': volume};
+
+  /// Que suene la música de «La banda».
+  final bool music;
+  const Settings({
+    this.motion = Motion.normal,
+    this.volume = 1,
+    this.music = true,
+  });
+  Settings copyWith({Motion? motion, double? volume, bool? music}) => Settings(
+    motion: motion ?? this.motion,
+    volume: volume ?? this.volume,
+    music: music ?? this.music,
+  );
+  Map<String, dynamic> toJson() => {
+    'motion': motion.name,
+    'volume': volume,
+    'music': music,
+  };
   factory Settings.fromJson(Map json) => Settings(
     motion: Motion.values.byName(json['motion'] as String),
     volume: (json['volume'] as num).toDouble().clamp(0, 1),
+    // No estaba en las primeras versiones.
+    music: json['music'] as bool? ?? true,
   );
 }

@@ -314,6 +314,19 @@ class _AdultScreenState extends State<AdultScreen> {
                       child: const Text('Probar con «Más»'),
                     ),
                   ),
+                  title('Música'),
+                  SwitchListTile(
+                    contentPadding: EdgeInsets.zero,
+                    title: const Text('Que suene «La banda»'),
+                    subtitle: const Text(
+                      'Solo cuando la pide, más bajo que la voz y nunca a la '
+                      'vez que ella. Sin música, la banda se mueve igual.',
+                    ),
+                    value: settings.music,
+                    onChanged: _busy
+                        ? null
+                        : (v) => _update(settings.copyWith(music: v)),
+                  ),
                   title('Cómo jugar'),
                   const Text(
                     '• Espera unos segundos antes de ayudar. No hay respuestas malas ni prisa.\n'
@@ -364,7 +377,14 @@ class _AdultScreenState extends State<AdultScreen> {
                     '• La cuenta es para practicar la espera: se ve cuánto falta y siempre llega. Pueden contar juntos, sin prisa.\n'
                     '• Sirve igual fuera del juego: «tres, dos, uno» antes de salir de casa, de apagar la luz o de cambiar de actividad.\n'
                     '• «Parar» detiene también la cuenta, y «Abrir» antes de despegar deja el viaje para otro momento.\n'
-                    '• En la Tierra, quien viajó baja y sube otro. Ningún planeta es obligatorio: se puede ir a uno y volver.',
+                    '• En la Tierra, quien viajó baja y sube otro. Ningún planeta es obligatorio: se puede ir a uno y volver.\n\n'
+                    'La banda\n'
+                    '• «Música» toca una canción, «Rápido» y «Despacio» la cambian y «Otro» trae a otro músico.\n'
+                    '• Es el único juego con música. Antes de la primera vez, pruébenlo ustedes y ajusten el volumen de la tableta.\n'
+                    '• Si se tapa los oídos o se aparta, «Parar» la calla al momento. También se puede quitar aquí arriba, en «Música».\n'
+                    '• En silencio, tocar a un músico enseña cómo suena su instrumento. Con música, descansa o vuelve a tocar.\n'
+                    '• Los puntos de abajo enseñan cuánto falta para que acabe. No vuelve a empezar sola.\n'
+                    '• Sirve para moverse juntos: palmas rápido, palmas despacio y quietos al parar.',
                   ),
                   title('Símbolos'),
                   const Text(

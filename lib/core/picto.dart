@@ -115,6 +115,18 @@ abstract final class Words {
   static const one = Word('Uno', 2627, Colors.white, ['1']);
   static const two = Word('Dos', 2628, Colors.white, ['2']);
   static const three = Word('Tres', 2629, Colors.white, ['3']);
+  static const music = Word('Música', 24791, _noun, ['Canción']);
+  static const fast = Word('Rápido', 5306, _description);
+  static const slow = Word('Despacio', 4676, _description, ['Lento']);
+  static const drum = Word('Tambor', 2578, _noun, ['Bombo']);
+  static const maracas = Word('Maracas', 2463, _noun, ['Maraca']);
+  static const tambourine = Word('Pandereta', 2564, _noun, ['Pandero']);
+  static const xylophone = Word('Xilófono', 2616, _noun, ['Xilofón']);
+  static const flute = Word('Flauta', 2396, _noun);
+  static const trumpet = Word('Trompeta', 2607, _noun);
+  static const guitar = Word('Guitarra', 2417, _noun);
+  static const piano = Word('Piano', 2521, _noun);
+  static const violin = Word('Violín', 2615, _noun);
   static const happy = Word('Contento', 35547, _description, ['Feliz']);
 
   /// «Mis palabras» mientras no se traiga el tablero del niño.

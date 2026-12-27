@@ -8,8 +8,8 @@ las otras.
 Tuki Juegos tiene juegos cortos para practicar palabras. Aquí van los que
 cuentan algo más largo: pintar un pez y cuidarlo, cocinar y dar de comer,
 sembrar y cosechar, llevar a cada uno a su sitio, bañarse y acostarse, vestirse
-según el tiempo, hacer la compra y viajar en cohete. Todos caben en la portada
-sin desplazarla.
+según el tiempo, hacer la compra, viajar en cohete y dirigir una banda. Todos
+caben en la portada sin desplazarla.
 
 ## «Mi pecera»
 
@@ -209,6 +209,35 @@ Saturno. Es para practicar la espera: se ve cuánto falta y siempre llega.
 - También se juega tocando: la puerta, quien viaja, el cohete y el visor. No
   guarda nada.
 
+## «La banda»
+
+Tres animales tocan una canción y el niño decide cuándo, a qué paso y quién. Es
+el único juego con música, y sirve para decir que se quiere oír algo, que vaya
+más despacio o que pare.
+
+| Palabra | Qué pasa |
+| --- | --- |
+| Música | Tocan una canción entera, al paso de siempre |
+| Rápido | La misma canción, más deprisa |
+| Despacio | La misma canción, más despacio |
+| Otro | Se va un músico y llega otro, que se nombra |
+| Parar | Silencio y todo quieto al momento; «Música» sigue donde estaba |
+
+- La música solo suena si la pide. Empieza suave, va más baja que la voz, dura
+  menos de 25 segundos y no vuelve a empezar sola.
+- Nunca suena a la vez que la voz: calla, deja oír la palabra y sigue. También
+  calla con «Mis palabras», con «Terminé» y al salir de la aplicación.
+- El adulto puede quitarla. Entonces la banda se mueve igual, en silencio.
+- Hay nueve instrumentos y siempre uno de cada: ritmo, melodía y
+  acompañamiento. Con quien sea, la canción se reconoce.
+- También se juega tocando: en silencio, cada músico enseña cómo suena su
+  instrumento; con música, descansa o vuelve a tocar. Siempre queda uno tocando.
+- Los ocho puntos enseñan cuánto falta para que acabe la canción.
+- Son «Martinillo» y el «Himno a la alegría», una cada vez. No hay grabaciones:
+  la aplicación hace el sonido (`la_banda/music.dart`), y así todos van a la vez.
+- Son los diez animales de «La mesa»; cómo coge cada instrumento está en `_Hold`
+  (`la_banda/views.dart`). No guarda nada.
+
 ## Reglas para todos los juegos
 
 - Sin tiempo límite, puntos, errores ni castigos.
@@ -216,7 +245,9 @@ Saturno. Es para practicar la espera: se ve cuánto falta y siempre llega.
 - «Parar» siempre en el mismo sitio y con efecto inmediato.
 - Las palabras del tablero del niño siempre al alcance.
 - Movimiento normal, lento o sin animación; respeta «quitar animaciones» de
-  Android. Sin sonidos sorpresa: solo suena la voz.
+  Android.
+- Sin sonidos sorpresa: suena la voz, y música solo cuando el niño la pide.
+  Nunca a la vez, y el adulto puede quitar la música.
 - El juego nunca empieza ni sigue solo: espera a que se lo pidan.
 - Lo que hace el niño no se pierde: se guarda solo.
 
@@ -264,5 +295,9 @@ flutter build apk --release
 Pictogramas de Sergio Palao, propiedad del Gobierno de Aragón, difundidos por
 [ARASAAC](https://arasaac.org) con licencia Creative Commons BY-NC-SA: no se
 permite el uso comercial. Detalle en `assets/pictograms/CREDITOS.md`. Los peces,
-los adornos, el autobús, las camas, el osito, la moneda, el cohete, los fondos y
-el icono son propios.
+los adornos, el autobús, las camas, el osito, la moneda, el cohete, el telón, los
+fondos y el icono son propios.
+
+«Martinillo» es una canción tradicional y el «Himno a la alegría» es de Ludwig
+van Beethoven; las dos son de dominio público. Los arreglos y el sonido son
+propios.

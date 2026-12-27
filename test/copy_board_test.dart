@@ -12,6 +12,7 @@ import 'package:tuki_mas_juegos/core/tuki_copy.dart';
 import 'package:tuki_mas_juegos/core/voice.dart';
 import 'package:tuki_mas_juegos/games/el_armario/wardrobe.dart';
 import 'package:tuki_mas_juegos/games/el_cohete/rocket.dart';
+import 'package:tuki_mas_juegos/games/la_banda/music.dart';
 import 'package:tuki_mas_juegos/games/la_tienda/shop.dart';
 import 'fakes.dart';
 
@@ -208,6 +209,10 @@ void main() {
       Words.search,
       Words.want,
       Words.thanks,
+      Words.music,
+      Words.fast,
+      Words.slow,
+      for (final instrument in Instrument.values) instrument.word,
       Words.open,
       Words.close,
       Words.see,

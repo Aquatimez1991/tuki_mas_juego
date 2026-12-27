@@ -110,6 +110,7 @@ void main() {
       'El armario',
       'La tienda',
       'El cohete',
+      'La banda',
     ]) {
       await tester.tap(tile(game));
       await tester.pumpAndSettle();
@@ -150,6 +151,16 @@ void main() {
     await tester.tap(find.text('Lento'));
     await tester.pumpAndSettle();
     expect(app.settings.motion, Motion.soft);
+    final music = find.text('Que suene «La banda»');
+    await tester.scrollUntilVisible(
+      music,
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(music);
+    await tester.pumpAndSettle();
+    expect(app.settings.music, isFalse);
   });
 
   testWidgets('traer una copia real, elegir niño y usar sus palabras', (

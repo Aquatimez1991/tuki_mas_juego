@@ -1,4 +1,5 @@
 import 'dart:math';
+import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import '../core/garden.dart';
 import '../core/picto.dart';
@@ -20,6 +21,11 @@ class ActivitySetup {
   final Tank tank;
   final Garden garden;
   final VoidCallback saveTank, saveGarden;
+
+  /// Toca un sonido WAV cuando termine la voz. Avisa al empezar (0), de los
+  /// segundos que lleva y, con nulo, de que se ha callado.
+  final void Function(Uint8List wav, void Function(double?) at) play;
+  final VoidCallback hush;
   ActivitySetup({
     this.motion = Motion.normal,
     Random? random,
@@ -29,12 +35,15 @@ class ActivitySetup {
     Garden? garden,
     this.saveTank = _nothing,
     this.saveGarden = _nothing,
+    this.play = _silent,
+    this.hush = _nothing,
   }) : random = random ?? Random(),
        tank = tank ?? Tank(),
        garden = garden ?? Garden();
 
   static void _ignore(Picto _) {}
   static void _nothing() {}
+  static void _silent(Uint8List _, void Function(double?) at) => at(0);
 }
 
 /// Escena que cambia cuando se le pide con una palabra.
