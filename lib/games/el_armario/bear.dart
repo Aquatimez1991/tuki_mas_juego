@@ -53,6 +53,7 @@ List<Rect> reachOf(Set<Garment> worn, {required bool open}) => [
 
 /// Osito de peluche de frente. La ropa son los mismos símbolos del armario.
 class Bear extends StatelessWidget {
+  static const apronPicture = 2366;
   final double side;
   final Set<Garment> worn;
   final Feeling? feeling;
@@ -60,6 +61,9 @@ class Bear extends StatelessWidget {
   /// Lo abierto que está el paraguas, de 0 a 1.
   final double open;
   final double clock;
+
+  /// Con delantal, atiende en «La tienda».
+  final bool apron;
   const Bear({
     super.key,
     required this.side,
@@ -67,6 +71,7 @@ class Bear extends StatelessWidget {
     this.feeling,
     this.open = 0,
     this.clock = 0,
+    this.apron = false,
   });
 
   @override
@@ -91,6 +96,11 @@ class Bear extends StatelessWidget {
           if (on(Garment.boots)) ..._boots(),
           if (on(Garment.shirt)) whole(Garment.shirt),
           if (on(Garment.coat)) whole(Garment.coat),
+          if (apron)
+            _placed(
+              const Rect.fromLTWH(.25, .27, .5, .5),
+              Image(image: symbol(Bear.apronPicture)),
+            ),
           if (on(Garment.scarf)) whole(Garment.scarf),
           Positioned.fill(
             child: CustomPaint(painter: _HeadPainter(feeling, clock)),

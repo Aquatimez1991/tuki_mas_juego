@@ -103,7 +103,13 @@ void main() {
     }
     await tester.tap(word('Terminé'));
     await tester.pumpAndSettle();
-    for (final game in ['El huerto', 'El autobús', 'A dormir', 'El armario']) {
+    for (final game in [
+      'El huerto',
+      'El autobús',
+      'A dormir',
+      'El armario',
+      'La tienda',
+    ]) {
       await tester.tap(tile(game));
       await tester.pumpAndSettle();
       expect(tester.getBottomRight(word('Parar')), corner, reason: game);

@@ -96,11 +96,19 @@ abstract final class Words {
   static const sun = Word('Sol', 7252, _noun);
   static const rain = Word('Lluvia', 7148, _noun, ['Llueve']);
   static const snow = Word('Nieve', 7172, _noun);
+  static const search = Word('Buscar', 6947, _verb);
+  static const want = Word('Quiero', 5441, _verb);
+  static const thanks = Word('Gracias', 8129);
+  static const milk = Word('Leche', 2445, _noun);
+  static const yogurt = Word('Yogur', 2618, _noun, ['Yogurt']);
+  static const cookie = Word('Galleta', 8312, _noun, ['Galletas']);
+  static const ball = Word('Pelota', 3241, _noun, ['Balón', 'Bola']);
+  static const soap = Word('Jabón', 8094, _noun);
   static const happy = Word('Contento', 35547, _description, ['Feliz']);
 
   /// «Mis palabras» mientras no se traiga el tablero del niño.
   static const basics = [
-    Word('Quiero', 5441, _verb),
+    want,
     Word('No quiero', 6156, _verb),
     Word('Sí', 5584),
     Word('No', 5526),

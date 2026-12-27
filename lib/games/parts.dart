@@ -54,7 +54,7 @@ class Food extends StatelessWidget {
       : PictoImage(picto);
 }
 
-/// Cesta con lo que se ha cosechado. Lo último queda encima.
+/// Cesta con lo que se ha cosechado o comprado. Lo último queda encima.
 class Basket extends StatelessWidget {
   static const picture = 3012;
 
@@ -72,7 +72,7 @@ class Basket extends StatelessWidget {
   /// Dónde cae lo que hace el número [index].
   static Offset slot(int index) => _slots[index % _slots.length];
 
-  final List<Picto> items;
+  final List<Widget> items;
   const Basket(this.items, {super.key});
   @override
   Widget build(BuildContext context) => LayoutBuilder(
@@ -84,7 +84,7 @@ class Basket extends StatelessWidget {
           Positioned.fill(child: Image(image: symbol(picture))),
           for (var place = 0; place < _slots.length; place++)
             if (_last(place) case final index when index >= 0)
-              at(slot(place) * side, item * side, Food(items[index])),
+              at(slot(place) * side, item * side, items[index]),
           Positioned.fill(
             child: ClipPath(
               clipper: const _BasketFront(),

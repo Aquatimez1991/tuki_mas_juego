@@ -7,8 +7,8 @@ las otras.
 
 Tuki Juegos tiene juegos cortos para practicar palabras. Aquí van los que
 cuentan algo más largo: pintar un pez y cuidarlo, cocinar y dar de comer,
-sembrar y cosechar, llevar a cada uno a su sitio, bañarse y acostarse, y vestirse
-según el tiempo. Son pocos, para que la portada no se llene.
+sembrar y cosechar, llevar a cada uno a su sitio, bañarse y acostarse, vestirse
+según el tiempo y hacer la compra. Son pocos, para que la portada no se llene.
 
 ## «Mi pecera»
 
@@ -156,6 +156,31 @@ cuerpo, y para ver que decirlo tiene respuesta.
   cada una está en `fitOf` (`el_armario/bear.dart`); el osito es propio.
 - No guarda nada.
 
+## «La tienda»
+
+El niño hace la compra con una lista de dibujos y un osito lo atiende. Prepara
+para ir a comprar de verdad: buscar, pedir, pagar y dar las gracias. En «La mesa»
+piden los animales; aquí quien pide es el niño.
+
+| Palabra | Qué pasa |
+| --- | --- |
+| Buscar | Una lupa va hasta lo siguiente de la lista; otra vez, pasa a lo que sigue |
+| Quiero | Lo que señala la lupa, o lo siguiente que falta, va a la cesta |
+| Dar | La moneda va al osito |
+| Gracias | «De nada». Si ya pagó, la compra se va a casa y llega otra lista |
+| Parar | Todo quieto al momento |
+
+- Las nueve cosas están siempre en el mismo sitio. En tres compras seguidas salen
+  todas en la lista.
+- No hay orden obligatorio ni compra equivocada: se puede pedir lo que no está en
+  la lista, pagar antes de terminarla y devolver algo tocando su hueco.
+- Si pide algo más después de pagar, hay otra moneda. No hay precios ni cuentas.
+- Todo lo que se vende está en la plantilla de Tuki Tuki, así que sale con la foto
+  del tablero del niño si la tiene.
+- La moneda es propia, sin país. Lo que ocupa cada producto en su símbolo está en
+  `Product` (`la_tienda/shop.dart`), para que todos se vean de tamaño parecido.
+- No guarda nada.
+
 ## Reglas para todos los juegos
 
 - Sin tiempo límite, puntos, errores ni castigos.
@@ -211,4 +236,4 @@ flutter build apk --release
 Pictogramas de Sergio Palao, propiedad del Gobierno de Aragón, difundidos por
 [ARASAAC](https://arasaac.org) con licencia Creative Commons BY-NC-SA: no se
 permite el uso comercial. Detalle en `assets/pictograms/CREDITOS.md`. Los peces,
-los adornos, el autobús, las camas, el osito, los fondos y el icono son propios.
+los adornos, el autobús, las camas, el osito, la moneda, los fondos y el icono son propios.

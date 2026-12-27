@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:tuki_mas_juegos/games/cells.dart';
 import 'fakes.dart';
 import 'screens.dart';
 
@@ -177,5 +178,51 @@ void main() {
     await tester.pumpAndSettle();
     expect(scene('^En casa\\. Por la ventana, (sol|lluvia)'), findsOneWidget);
     expect(word('Poner'), findsOneWidget);
+  });
+
+  testWidgets('buscar, pedir, pagar y dar las gracias en La tienda', (
+    tester,
+  ) async {
+    await open(tester);
+    await tester.tap(tile('La tienda'));
+    await tester.pumpAndSettle();
+    Finder scene(String text) => find.bySemanticsLabel(RegExp(text));
+    List<String> listed() => [
+      for (final entry in find.byType(Touchable).evaluate())
+        if ((entry.widget as Touchable).label case final label
+            when label.startsWith('En la lista: '))
+          label.replaceAll(RegExp('^En la lista: |, ya en la cesta\$'), ''),
+    ];
+    final [first, second, third] = listed();
+    await tester.tap(word('Buscar'));
+    await tester.pumpAndSettle();
+    await tester.tap(word('Quiero'));
+    await tester.pumpAndSettle();
+    expect(speech.spoken, ['La tienda', 'Buscar', first, 'Quiero', first]);
+    expect(scene('^En la lista: $first, ya en la cesta\$'), findsOneWidget);
+    // Desde la lista se busca, y del estante se coge tocándolo.
+    await tester.tap(scene('^En la lista: $second\$'));
+    await tester.pumpAndSettle();
+    await tester.tap(scene('^Pedir $second\$'));
+    await tester.pumpAndSettle();
+    await tester.tap(scene('^Pedir $third\$'));
+    await tester.pumpAndSettle();
+    expect(scene('^En la lista: .*, ya en la cesta\$'), findsNWidgets(3));
+    // La moneda también se da tocándola.
+    await tester.tap(scene('^Moneda\$'));
+    await tester.pumpAndSettle();
+    expect(scene('^Moneda\$'), findsNothing);
+    expect(scene('Pagado'), findsOneWidget);
+    await tester.tap(word('Gracias'));
+    await tester.pumpAndSettle();
+    expect(speech.spoken.skip(speech.spoken.length - 3), [
+      'Dar',
+      'Gracias',
+      'De nada',
+    ]);
+    // Otra lista, otra moneda y la cesta vacía.
+    expect(scene('Cesta vacía'), findsOneWidget);
+    expect(scene('^Moneda\$'), findsOneWidget);
+    expect(listed().toSet().intersection({first, second, third}), isEmpty);
   });
 }

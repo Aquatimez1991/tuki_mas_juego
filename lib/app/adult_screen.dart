@@ -352,7 +352,13 @@ class _AdultScreenState extends State<AdultScreen> {
                     '• Ninguna ropa está mal: puede salir sin abrigo a la nieve o con abrigo al sol, y ver qué pasa.\n'
                     '• Cada prenda se toca, en el armario o en el osito. Fuera, tocar el sol o la nube cambia el tiempo.\n'
                     '• Al volver a casa contento es otro día, con otro tiempo.\n'
-                    '• Sirve para hablar de su cuerpo: «El osito tiene frío. ¿Y tú?».',
+                    '• Sirve para hablar de su cuerpo: «El osito tiene frío. ¿Y tú?».\n\n'
+                    'La tienda\n'
+                    '• En el mostrador hay una lista con dibujos. «Buscar» lleva la lupa a lo que falta y «Quiero» lo echa a la cesta.\n'
+                    '• «Dar» paga con la moneda. Al dar las gracias, el osito contesta «De nada», la compra se va a casa y llega otra lista.\n'
+                    '• Se puede tocar lo del estante, aunque no esté en la lista, y tocar su hueco para devolverlo. Nada está mal.\n'
+                    '• Todo está siempre en el mismo sitio y sale con las fotos de su tablero, si las tiene.\n'
+                    '• Antes de ir a comprar, jueguen una vez y lleven a la tienda una lista de verdad con dos o tres dibujos.',
                   ),
                   title('Símbolos'),
                   const Text(

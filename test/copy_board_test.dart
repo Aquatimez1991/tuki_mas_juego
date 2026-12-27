@@ -11,6 +11,7 @@ import 'package:tuki_mas_juegos/core/settings.dart';
 import 'package:tuki_mas_juegos/core/tuki_copy.dart';
 import 'package:tuki_mas_juegos/core/voice.dart';
 import 'package:tuki_mas_juegos/games/el_armario/wardrobe.dart';
+import 'package:tuki_mas_juegos/games/la_tienda/shop.dart';
 import 'fakes.dart';
 
 /// Creada por BackupService de Tuki Tuki, no por esta aplicación.
@@ -203,6 +204,10 @@ void main() {
       Words.take,
       Words.cold,
       Words.hot,
+      Words.search,
+      Words.want,
+      Words.thanks,
+      for (final product in Product.values) product.word,
       for (final garment in Garment.values) garment.word,
       for (final weather in Weather.values) weather.word,
       for (final crop in Crop.values) crop.word,

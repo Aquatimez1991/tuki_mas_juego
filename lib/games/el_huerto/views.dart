@@ -267,7 +267,7 @@ class _Field extends StatelessWidget {
         label: setup.picto(Words.basket).text,
         onTap: scene.shake,
         child: Basket([
-          for (final crop in scene.garden.basket) setup.picto(crop.word),
+          for (final crop in scene.garden.basket) Food(setup.picto(crop.word)),
         ]),
       ),
     );

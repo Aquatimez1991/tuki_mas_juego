@@ -12,6 +12,13 @@ const _dressed = [
   'Poner', 'Poner', 'Poner', 'Poner', //
 ];
 
+/// Todo lo del estante, en la cesta.
+const _shopped = [
+  'Quiero', 'Quiero', 'Quiero', //
+  'Quiero', 'Quiero', 'Quiero', //
+  'Quiero', 'Quiero', 'Quiero', //
+];
+
 /// Todos los juegos caben en cada pantalla: nombre, tamaño y aumento del texto.
 /// Va repartido en varios archivos para que se pruebe a la vez.
 void testSizes(List<(String, Size, double)> screens) {
@@ -34,7 +41,8 @@ void testSizes(List<(String, Size, double)> screens) {
       // La hoja, la pecera y los adornos; la mesa, la cocina y la tabla; el
       // huerto vacío, recién sembrado y crecido; el autobús vacío, lleno y a
       // medias; el baño, después de lavarse, el dormitorio y la noche; el armario
-      // lleno y vacío, y la calle con globo, sin y con paraguas.
+      // lleno y vacío, y la calle con globo, sin y con paraguas; la
+      // tienda al entrar, buscando, con la cesta llena y pagada.
       for (final (game, steps) in const [
         ('Mi pecera', <String>[]),
         ('Mi pecera', ['Ir']),
@@ -56,6 +64,10 @@ void testSizes(List<(String, Size, double)> screens) {
         ('El armario', [..._dressed]),
         ('El armario', ['Ir']),
         ('El armario', [..._dressed, 'Ir']),
+        ('La tienda', <String>[]),
+        ('La tienda', ['Quiero', 'Buscar']),
+        ('La tienda', [..._shopped]),
+        ('La tienda', [..._shopped, 'Dar']),
       ]) {
         await tester.tap(tile(game));
         await tester.pumpAndSettle();

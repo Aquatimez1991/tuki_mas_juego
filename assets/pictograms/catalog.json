@@ -935,5 +935,98 @@
     "source": "https://arasaac.org/pictograms/es/7172",
     "license": "CC BY-NC-SA",
     "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Leche": {
+    "id": 2445,
+    "asset": "assets/pictograms/2445.png",
+    "keywords": [
+      "leche"
+    ],
+    "source": "https://arasaac.org/pictograms/es/2445",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Yogur": {
+    "id": 2618,
+    "asset": "assets/pictograms/2618.png",
+    "keywords": [
+      "yogur",
+      "yogurt"
+    ],
+    "source": "https://arasaac.org/pictograms/es/2618",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Galleta": {
+    "id": 8312,
+    "asset": "assets/pictograms/8312.png",
+    "keywords": [
+      "galleta"
+    ],
+    "source": "https://arasaac.org/pictograms/es/8312",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Pelota": {
+    "id": 3241,
+    "asset": "assets/pictograms/3241.png",
+    "keywords": [
+      "pelota",
+      "pelota de playa"
+    ],
+    "source": "https://arasaac.org/pictograms/es/3241",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Jabón": {
+    "id": 8094,
+    "asset": "assets/pictograms/8094.png",
+    "keywords": [
+      "jabón"
+    ],
+    "source": "https://arasaac.org/pictograms/es/8094",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Buscar": {
+    "id": 6947,
+    "asset": "assets/pictograms/6947.png",
+    "keywords": [
+      "buscar"
+    ],
+    "source": "https://arasaac.org/pictograms/es/6947",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Gracias": {
+    "id": 8129,
+    "asset": "assets/pictograms/8129.png",
+    "keywords": [
+      "gracias"
+    ],
+    "source": "https://arasaac.org/pictograms/es/8129",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Lupa": {
+    "id": 9927,
+    "asset": "assets/pictograms/9927.png",
+    "keywords": [
+      "lupa"
+    ],
+    "source": "https://arasaac.org/pictograms/es/9927",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Delantal": {
+    "id": 2366,
+    "asset": "assets/pictograms/2366.png",
+    "keywords": [
+      "delantal",
+      "mandil"
+    ],
+    "source": "https://arasaac.org/pictograms/es/2366",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
   }
 }
