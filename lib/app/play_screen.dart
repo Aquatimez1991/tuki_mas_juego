@@ -111,6 +111,8 @@ class _PlayScreenState extends State<PlayScreen>
   }
 
   void _finish() {
+    // Nada de lo que estaba en marcha habla ya por encima.
+    _ticker.stop();
     widget.app.voice.say([widget.app.picto(Words.done)]);
     Navigator.pop(context);
   }

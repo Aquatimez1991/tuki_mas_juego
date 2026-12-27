@@ -1028,5 +1028,116 @@
     "source": "https://arasaac.org/pictograms/es/2366",
     "license": "CC BY-NC-SA",
     "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Abrir": {
+    "id": 24825,
+    "asset": "assets/pictograms/24825.png",
+    "keywords": [
+      "abrir"
+    ],
+    "source": "https://arasaac.org/pictograms/es/24825",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Cerrar": {
+    "id": 24976,
+    "asset": "assets/pictograms/24976.png",
+    "keywords": [
+      "cerrar"
+    ],
+    "source": "https://arasaac.org/pictograms/es/24976",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Ver": {
+    "id": 6564,
+    "asset": "assets/pictograms/6564.png",
+    "keywords": [
+      "ver",
+      "mirar"
+    ],
+    "source": "https://arasaac.org/pictograms/es/6564",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Luna": {
+    "id": 2933,
+    "asset": "assets/pictograms/2933.png",
+    "keywords": [
+      "luna"
+    ],
+    "source": "https://arasaac.org/pictograms/es/2933",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Marte": {
+    "id": 10296,
+    "asset": "assets/pictograms/10296.png",
+    "keywords": [
+      "Marte"
+    ],
+    "source": "https://arasaac.org/pictograms/es/10296",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Saturno": {
+    "id": 10300,
+    "asset": "assets/pictograms/10300.png",
+    "keywords": [
+      "Saturno"
+    ],
+    "source": "https://arasaac.org/pictograms/es/10300",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Tierra": {
+    "id": 30014,
+    "asset": "assets/pictograms/30014.png",
+    "keywords": [
+      "Tierra"
+    ],
+    "source": "https://arasaac.org/pictograms/es/30014",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Cohete": {
+    "id": 2344,
+    "asset": "assets/pictograms/2344.png",
+    "keywords": [
+      "cohete"
+    ],
+    "source": "https://arasaac.org/pictograms/es/2344",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Uno": {
+    "id": 2627,
+    "asset": "assets/pictograms/2627.png",
+    "keywords": [
+      "uno"
+    ],
+    "source": "https://arasaac.org/pictograms/es/2627",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Dos": {
+    "id": 2628,
+    "asset": "assets/pictograms/2628.png",
+    "keywords": [
+      "dos"
+    ],
+    "source": "https://arasaac.org/pictograms/es/2628",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
+  },
+  "Tres": {
+    "id": 2629,
+    "asset": "assets/pictograms/2629.png",
+    "keywords": [
+      "tres"
+    ],
+    "source": "https://arasaac.org/pictograms/es/2629",
+    "license": "CC BY-NC-SA",
+    "attribution": "Sergio Palao · ARASAAC · Gobierno de Aragón"
   }
 }

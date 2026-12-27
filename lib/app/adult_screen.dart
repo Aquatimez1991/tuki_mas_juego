@@ -358,7 +358,13 @@ class _AdultScreenState extends State<AdultScreen> {
                     '• «Dar» paga con la moneda. Al dar las gracias, el osito contesta «De nada», la compra se va a casa y llega otra lista.\n'
                     '• Se puede tocar lo del estante, aunque no esté en la lista, y tocar su hueco para devolverlo. Nada está mal.\n'
                     '• Todo está siempre en el mismo sitio y sale con las fotos de su tablero, si las tiene.\n'
-                    '• Antes de ir a comprar, jueguen una vez y lleven a la tienda una lista de verdad con dos o tres dibujos.',
+                    '• Antes de ir a comprar, jueguen una vez y lleven a la tienda una lista de verdad con dos o tres dibujos.\n\n'
+                    'El cohete\n'
+                    '• «Abrir» y «Cerrar» son la puerta, «Ver» enseña adónde se puede ir e «Ir» cuenta tres, dos, uno, y despega.\n'
+                    '• La cuenta es para practicar la espera: se ve cuánto falta y siempre llega. Pueden contar juntos, sin prisa.\n'
+                    '• Sirve igual fuera del juego: «tres, dos, uno» antes de salir de casa, de apagar la luz o de cambiar de actividad.\n'
+                    '• «Parar» detiene también la cuenta, y «Abrir» antes de despegar deja el viaje para otro momento.\n'
+                    '• En la Tierra, quien viajó baja y sube otro. Ningún planeta es obligatorio: se puede ir a uno y volver.',
                   ),
                   title('Símbolos'),
                   const Text(

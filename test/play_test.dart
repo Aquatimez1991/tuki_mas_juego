@@ -225,4 +225,56 @@ void main() {
     expect(scene('^Moneda\$'), findsOneWidget);
     expect(listed().toSet().intersection({first, second, third}), isEmpty);
   });
+
+  testWidgets('abrir, cerrar, ver, contar y viajar en El cohete', (
+    tester,
+  ) async {
+    await open(tester);
+    await tester.tap(tile('El cohete'));
+    await tester.pumpAndSettle();
+    Finder scene(String text) => find.bySemanticsLabel(RegExp(text));
+    expect(scene('^Tierra\\. Cohete con la puerta cerrada'), findsOneWidget);
+    // La puerta se abre y se cierra tocándola, y con sus palabras.
+    await tester.tap(scene('^Abrir la puerta\$'));
+    await tester.pumpAndSettle();
+    expect(scene('puerta abierta\\. .* dentro\$'), findsOneWidget);
+    await tester.tap(word('Cerrar'));
+    await tester.pumpAndSettle();
+    expect(scene('puerta cerrada\\. .* dentro\$'), findsOneWidget);
+    await tester.tap(word('Ver'));
+    await tester.pumpAndSettle();
+    await tester.tap(word('Ver'));
+    await tester.pumpAndSettle();
+    await tester.tap(scene('^Se ve Marte\$'));
+    await tester.pumpAndSettle();
+    expect(speech.spoken, [
+      ...['El cohete', 'Abrir', 'Cerrar', 'Ver', 'Luna', 'Ver', 'Marte'],
+      'Marte',
+    ]);
+    speech.spoken.clear();
+    await tester.tap(word('Ir'));
+    await tester.pumpAndSettle();
+    expect(speech.spoken, ['Ir', 'Marte', 'Tres', 'Dos', 'Uno']);
+    expect(scene('^Marte\\. Cohete con la puerta cerrada'), findsOneWidget);
+    await tester.tap(word('Abrir'));
+    await tester.pumpAndSettle();
+    expect(scene('puerta abierta\\. .* fuera\$'), findsOneWidget);
+    // «Terminé» en plena cuenta: ningún número habla por encima.
+    speech.spoken.clear();
+    await tester.tap(word('Ir'));
+    Future<void> frames(int count) async {
+      for (var i = 0; i < count; i++) {
+        await tester.pump(const Duration(milliseconds: 20));
+      }
+    }
+
+    while (!speech.spoken.contains('Tres')) {
+      await frames(1);
+    }
+    // Falta muy poco para el «Dos», y la pantalla tarda en irse.
+    await frames(50);
+    await tester.tap(word('Terminé'));
+    await frames(50);
+    expect(speech.spoken, ['Ir', 'Saturno', 'Tres', 'Terminé']);
+  });
 }

@@ -42,7 +42,8 @@ void testSizes(List<(String, Size, double)> screens) {
       // huerto vacío, recién sembrado y crecido; el autobús vacío, lleno y a
       // medias; el baño, después de lavarse, el dormitorio y la noche; el armario
       // lleno y vacío, y la calle con globo, sin y con paraguas; la
-      // tienda al entrar, buscando, con la cesta llena y pagada.
+      // tienda al entrar, buscando, con la cesta llena y pagada; el cohete con
+      // alguien fuera, dentro y con el visor, recién llegado y de paseo.
       for (final (game, steps) in const [
         ('Mi pecera', <String>[]),
         ('Mi pecera', ['Ir']),
@@ -68,6 +69,10 @@ void testSizes(List<(String, Size, double)> screens) {
         ('La tienda', ['Quiero', 'Buscar']),
         ('La tienda', [..._shopped]),
         ('La tienda', [..._shopped, 'Dar']),
+        ('El cohete', <String>[]),
+        ('El cohete', ['Abrir', 'Ver']),
+        ('El cohete', ['Ver', 'Ver', 'Ir']),
+        ('El cohete', ['Ir', 'Abrir', 'Ver']),
       ]) {
         await tester.tap(tile(game));
         await tester.pumpAndSettle();

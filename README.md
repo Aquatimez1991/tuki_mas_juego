@@ -8,7 +8,8 @@ las otras.
 Tuki Juegos tiene juegos cortos para practicar palabras. Aquí van los que
 cuentan algo más largo: pintar un pez y cuidarlo, cocinar y dar de comer,
 sembrar y cosechar, llevar a cada uno a su sitio, bañarse y acostarse, vestirse
-según el tiempo y hacer la compra. Son pocos, para que la portada no se llene.
+según el tiempo, hacer la compra y viajar en cohete. Todos caben en la portada
+sin desplazarla.
 
 ## «Mi pecera»
 
@@ -181,6 +182,33 @@ piden los animales; aquí quien pide es el niño.
   `Product` (`la_tienda/shop.dart`), para que todos se vean de tamaño parecido.
 - No guarda nada.
 
+## «El cohete»
+
+Un animal sube al cohete, se cuenta tres, dos, uno, y visita la Luna, Marte y
+Saturno. Es para practicar la espera: se ve cuánto falta y siempre llega.
+
+| Palabra | Qué pasa |
+| --- | --- |
+| Abrir | Se abre la puerta y pasa quien esté: en la Tierra se entra, en los planetas se sale a pasear |
+| Cerrar | Vuelve dentro quien esté fuera y se cierra la puerta |
+| Ver | Un visor redondo enseña y nombra un sitio; otra vez, el siguiente |
+| Ir | Cuenta tres, dos, uno, y vuela a lo que se ve por el visor |
+| Parar | Todo quieto, también la cuenta; «Ir» o tocar la escena siguen |
+
+- Cada número dura lo mismo, se ve grande y se dice. La cuenta no habla por
+  encima de lo que el niño acaba de pedir, y sin movimiento no se cuenta.
+- «Ir» sin haber mirado va al siguiente de la vuelta: Luna, Marte, Saturno y
+  Tierra. Si hay alguien fuera o la puerta está abierta, antes entra y cierra.
+- «Abrir» antes de despegar anula la salida. Volando, lo da por llegado. «Ir»,
+  «Ver» y «Cerrar» no se saltan ni la cuenta ni el vuelo.
+- El cielo cambia poco a poco, hasta un azul que no llega a ser negro. El cohete
+  no tiembla ni hace ruido.
+- Al volver a la Tierra, «Abrir» despide a quien viajó y sube otro. Son los diez
+  animales de «La mesa»; dónde va su casco está en `_heads`
+  (`el_cohete/views.dart`).
+- También se juega tocando: la puerta, quien viaja, el cohete y el visor. No
+  guarda nada.
+
 ## Reglas para todos los juegos
 
 - Sin tiempo límite, puntos, errores ni castigos.
@@ -236,4 +264,5 @@ flutter build apk --release
 Pictogramas de Sergio Palao, propiedad del Gobierno de Aragón, difundidos por
 [ARASAAC](https://arasaac.org) con licencia Creative Commons BY-NC-SA: no se
 permite el uso comercial. Detalle en `assets/pictograms/CREDITOS.md`. Los peces,
-los adornos, el autobús, las camas, el osito, la moneda, los fondos y el icono son propios.
+los adornos, el autobús, las camas, el osito, la moneda, el cohete, los fondos y
+el icono son propios.

@@ -11,6 +11,7 @@ import 'package:tuki_mas_juegos/core/settings.dart';
 import 'package:tuki_mas_juegos/core/tuki_copy.dart';
 import 'package:tuki_mas_juegos/core/voice.dart';
 import 'package:tuki_mas_juegos/games/el_armario/wardrobe.dart';
+import 'package:tuki_mas_juegos/games/el_cohete/rocket.dart';
 import 'package:tuki_mas_juegos/games/la_tienda/shop.dart';
 import 'fakes.dart';
 
@@ -207,6 +208,14 @@ void main() {
       Words.search,
       Words.want,
       Words.thanks,
+      Words.open,
+      Words.close,
+      Words.see,
+      Words.rocket,
+      Words.one,
+      Words.two,
+      Words.three,
+      for (final world in World.values) world.word,
       for (final product in Product.values) product.word,
       for (final garment in Garment.values) garment.word,
       for (final weather in Weather.values) weather.word,

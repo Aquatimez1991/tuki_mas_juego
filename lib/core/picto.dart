@@ -104,6 +104,17 @@ abstract final class Words {
   static const cookie = Word('Galleta', 8312, _noun, ['Galletas']);
   static const ball = Word('Pelota', 3241, _noun, ['Balón', 'Bola']);
   static const soap = Word('Jabón', 8094, _noun);
+  static const open = Word('Abrir', 24825, _verb);
+  static const close = Word('Cerrar', 24976, _verb);
+  static const see = Word('Ver', 6564, _verb, ['Mirar']);
+  static const earth = Word('Tierra', 30014, _noun, ['Planeta Tierra']);
+  static const moon = Word('Luna', 2933, _noun);
+  static const mars = Word('Marte', 10296, _noun);
+  static const saturn = Word('Saturno', 10300, _noun);
+  static const rocket = Word('Cohete', 2344, _noun);
+  static const one = Word('Uno', 2627, Colors.white, ['1']);
+  static const two = Word('Dos', 2628, Colors.white, ['2']);
+  static const three = Word('Tres', 2629, Colors.white, ['3']);
   static const happy = Word('Contento', 35547, _description, ['Feliz']);
 
   /// «Mis palabras» mientras no se traiga el tablero del niño.

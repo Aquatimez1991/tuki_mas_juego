@@ -109,6 +109,7 @@ void main() {
       'A dormir',
       'El armario',
       'La tienda',
+      'El cohete',
     ]) {
       await tester.tap(tile(game));
       await tester.pumpAndSettle();
